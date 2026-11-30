@@ -85,3 +85,10 @@ Record after each batch: timestamp, owner, screen IDs/links, state, coverage, de
 - Added `api/setup/bootstrap.ts`: validates setup input, closes setup when an active admin exists, creates the first Auth user/company/profile, cleans up on failure, and returns no secrets.
 - Added `.env.example` with server-only and browser-safe Supabase variables. No credentials were committed.
 - Verification: standalone TypeScript check and `npm run build` passed.
+
+## Checkpoint — 2026-11-30 Asia/Tehran — Shared API/MCP contract
+
+- Added machine-readable `/api/v1/agent/manifest` and `/api/v1/health` endpoints.
+- The manifest is an allowlist of bounded read/proposal tools and explicitly records forbidden capabilities; it performs no database writes and contains no credentials.
+- UI and future MCP adapters now share operation names, statuses, idempotency requirements and typed Rial amount conventions.
+- Next gate: smoke-test these routes, then connect the repository to Vercel with server-only environment variables.
