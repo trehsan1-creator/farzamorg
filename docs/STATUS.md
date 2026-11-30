@@ -69,3 +69,12 @@ Record after each batch: timestamp, owner, screen IDs/links, state, coverage, de
 - Verification: `npm run build` passed.
 - Remaining Sales work: conversion workflow, delivery/acceptance action, payment allocation records, external-status history, and dedicated A4 invoice/pro forma previews.
 - Next action: add explicit conversion and acceptance transitions while retaining synthetic fixtures and no external writes.
+
+## Checkpoint — 2026-11-30 Asia/Tehran — New Supabase foundation
+
+- Owner selected `farzamorg` as the new Supabase base. Project ref: `skjzmvdnpuqjdgkeykpr`, region `eu-west-2`, status `ACTIVE_HEALTHY`.
+- Applied migrations: `core_foundation`, `core_indexes_and_read_policies`.
+- Created: company/profile, fiscal years/periods, accounts, parties, source events, vouchers/lines, audit events, agent proposals/approvals, private bootstrap tokens and MCP credentials. All exposed tables have RLS; server-only writes remain outside the browser.
+- Verification: table inventory and security/performance advisors ran successfully. No unindexed foreign-key findings remain. Remaining INFO findings are expected unused-index notices on an empty database and no-policy notices for private server-only tables.
+- Previous `farzam-erp-mvp` was not modified.
+- Next action: implement server-only bootstrap endpoint and shared `/api/v1` domain contracts, then connect Vercel to `trehsan1-creator/farzamorg`.

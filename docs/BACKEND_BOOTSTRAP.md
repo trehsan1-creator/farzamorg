@@ -2,13 +2,9 @@
 
 ## Current Supabase evidence
 
-The connected project `farzam-erp-mvp` (`lssccfjhnkjpihmawjdd`) already contains:
+The new connected project `farzamorg` (`skjzmvdnpuqjdgkeykpr`) is the active database. Its core foundation is created by the versioned migrations in `supabase/migrations/`.
 
-- `private.auth_bootstrap_tokens`: one-time SHA-256 token hashes with `consumed_at`.
-- `public.user_profiles`: linked to `auth.users`, with role enum and active flag.
-- `private.mcp_agent_credentials`: hashed agent keys, allowed tool scopes, active/revoked state and last-use timestamp.
-
-No duplicate bootstrap or MCP credential tables should be created.
+`private.auth_bootstrap_tokens` and `private.mcp_agent_credentials` are server-only tables. No duplicate bootstrap or MCP credential tables should be created.
 
 ## Bootstrap flow
 
