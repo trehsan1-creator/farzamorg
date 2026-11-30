@@ -92,3 +92,10 @@ Record after each batch: timestamp, owner, screen IDs/links, state, coverage, de
 - The manifest is an allowlist of bounded read/proposal tools and explicitly records forbidden capabilities; it performs no database writes and contains no credentials.
 - UI and future MCP adapters now share operation names, statuses, idempotency requirements and typed Rial amount conventions.
 - Next gate: smoke-test these routes, then connect the repository to Vercel with server-only environment variables.
+
+## Checkpoint — 2026-11-30 Asia/Tehran — Vercel repository connection
+
+- Created Vercel project `farzamorg` linked to `trehsan1-creator/farzamorg`, rooted at `farzam-erp-foundation/farzam-erp-foundation`.
+- Production deployment for commit `60fcf05` is `READY`; the project has `farzamorg.vercel.app` aliases.
+- Added `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` and server-side `SUPABASE_URL` to Vercel. The service-role secret was not retrieved or committed; bootstrap remains intentionally unavailable until that secret is entered as an encrypted Vercel variable.
+- GitHub visibility is still public and must be changed to private by the owner before real data or credentials are used.
