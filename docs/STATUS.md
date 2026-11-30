@@ -78,3 +78,10 @@ Record after each batch: timestamp, owner, screen IDs/links, state, coverage, de
 - Verification: table inventory and security/performance advisors ran successfully. No unindexed foreign-key findings remain. Remaining INFO findings are expected unused-index notices on an empty database and no-policy notices for private server-only tables.
 - Previous `farzam-erp-mvp` was not modified.
 - Next action: implement server-only bootstrap endpoint and shared `/api/v1` domain contracts, then connect Vercel to `trehsan1-creator/farzamorg`.
+
+## Checkpoint — 2026-11-30 Asia/Tehran — Bootstrap endpoint
+
+- Applied migration `bootstrap_token_consume_function` to `farzamorg`. The function is server-role-only, atomically consumes a SHA-256 token hash, and cannot be called by browser roles.
+- Added `api/setup/bootstrap.ts`: validates setup input, closes setup when an active admin exists, creates the first Auth user/company/profile, cleans up on failure, and returns no secrets.
+- Added `.env.example` with server-only and browser-safe Supabase variables. No credentials were committed.
+- Verification: standalone TypeScript check and `npm run build` passed.

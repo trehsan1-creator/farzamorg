@@ -17,6 +17,8 @@ The new connected project `farzamorg` (`skjzmvdnpuqjdgkeykpr`) is the active dat
 
 The raw key is never committed, logged, sent to the browser, or stored in plaintext.
 
+The initial one-time key has been seeded in the new `farzamorg` project. Deliver it to the owner through the private project channel, use it once to create the first admin, then rotate/revoke the seed.
+
 ## Security blocker before writes
 
 Supabase inspection reports a critical advisory: `private.sales_document_sequences` has RLS disabled.
