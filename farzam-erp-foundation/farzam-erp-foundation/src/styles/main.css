@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Self-hosted Peyda Font Hierarchy (fallback-safe, zero CDN dependency) */
+@font-face {
+  font-family: 'Peyda';
+  src: url('/fonts/Peyda-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Peyda';
+  src: url('/fonts/Peyda-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Peyda';
+  src: url('/fonts/Peyda-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Peyda';
+  src: url('/fonts/Peyda-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Peyda';
+  src: url('/fonts/Peyda-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tailwind v4 Theme Mapping to CSS Variables */
+@theme {
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-sand: var(--brand-sand);
+  --color-canvas: var(--surface-canvas);
+  --color-surface: var(--surface-base);
+  --color-subtle: var(--surface-subtle);
+  --color-muted-bg: var(--surface-muted);
+  --color-border: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--text-strong);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--text-accent);
+  --color-success: var(--state-success);
+  --color-warning: var(--state-warning);
+  --color-info: var(--state-info);
+  --color-danger: var(--state-danger);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-strong);
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--surface-canvas);
+    color: var(--text-strong);
+    overscroll-behavior: none;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* Tabular Numbers & Bidi Safety */
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Scrollbar Polish */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+/* Skeleton Shimmer */
+@keyframes farzam-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-subtle) 25%,
+    var(--surface-muted) 50%,
+    var(--surface-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: farzam-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Logical Shell Layout (Works identically in RTL and LTR) */
+.erp-sidebar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--sidebar-width);
+  background-color: var(--sidebar-bg);
+  border-inline-end: 1px solid var(--sidebar-border);
+  z-index: var(--z-sidebar);
+  isolation: isolate;
+  overscroll-behavior: contain;
+  overflow-x: hidden;
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  transition: width var(--duration-base) var(--ease-standard),
+              transform var(--duration-base) var(--ease-standard);
+}
+
+.erp-sidebar[data-collapsed="true"] {
+  width: var(--sidebar-collapsed);
+}
+
+.erp-shell-main {
+  padding-inline-start: var(--sidebar-width);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  transition: padding-inline-start var(--duration-base) var(--ease-standard);
+}
+
+.erp-shell-main[data-collapsed="true"] {
+  padding-inline-start: var(--sidebar-collapsed);
+}
+
+.erp-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: var(--sidebar-width);
+  inset-inline-end: 0;
+  height: var(--header-height);
+  background-color: var(--surface-header);
+  backdrop-filter: blur(12px);
+  border-block-end: 1px solid var(--border-default);
+  z-index: var(--z-header);
+  transition: inset-inline-start var(--duration-base) var(--ease-standard);
+}
+
+.erp-header[data-collapsed="true"] {
+  inset-inline-start: var(--sidebar-collapsed);
+}
+
+/* Mobile Off-Canvas Sidebar (< 1024px) */
+@media (max-width: 1023px) {
+  .erp-sidebar {
+    width: min(86vw, 304px) !important;
+    transform: translateX(110%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  [dir="ltr"] .erp-sidebar {
+    transform: translateX(-110%);
+  }
+  .erp-sidebar[data-mobile-open="true"] {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: var(--shadow-lg);
+  }
+  .erp-shell-main,
+  .erp-shell-main[data-collapsed="true"] {
+    padding-inline-start: 0;
+  }
+  .erp-header,
+  .erp-header[data-collapsed="true"] {
+    inset-inline-start: 0;
+  }
+}
+
+/* Mobile Table-to-Card Transformation (< 768px) */
+@media (max-width: 767px) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+  .erp-responsive-table thead {
+    display: none;
+  }
+  .erp-responsive-table,
+  .erp-responsive-table tbody,
+  .erp-responsive-table tfoot,
+  .erp-responsive-table tr,
+  .erp-responsive-table td {
+    display: block;
+    width: 100%;
+  }
+  .erp-responsive-table tbody tr {
+    padding: 0.875rem 1rem;
+    border-block-end: 1px solid var(--border-default);
+  }
+  .erp-responsive-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 0.375rem;
+    padding-inline: 0;
+    text-align: end;
+  }
+  .erp-responsive-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    flex-shrink: 0;
+    text-align: start;
+  }
+}
+
+/* Touch Target Floor (>= 44px on coarse pointers) */
+@media (pointer: coarse) {
+  button, a[role="button"], select, .erp-touch-target {
+    min-height: 44px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

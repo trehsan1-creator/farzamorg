@@ -1,0 +1,205 @@
+/* ==========================================================================
+   FARZAM ERP — Design Tokens (Light & Dark Modes)
+   WCAG 2.2 AA Verified Contrast | Brand: Navy #102333, Orange #FF742E, Sand #E8DECD
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Brand Primitives */
+  --brand-navy: #102333;
+  --brand-navy-deep: #0C1B28;
+  --brand-navy-elevated: #183247;
+  --brand-orange: #FF742E;
+  --brand-orange-hover: #E05914;
+  --brand-sand: #E8DECD;
+  --brand-sand-soft: #F6F1E8;
+
+  /* Semantic Surfaces (Light) */
+  --surface-canvas: #F5F7FA;
+  --surface-base: #FFFFFF;
+  --surface-subtle: #EFF3F7;
+  --surface-muted: #E4EAF0;
+  --surface-overlay: rgba(16, 35, 51, 0.48);
+  --surface-header: rgba(255, 255, 255, 0.92);
+
+  /* Sidebar Surfaces (Always Deep Brand Navy in Light, Deeper Slate-Navy in Dark) */
+  --sidebar-bg: #102333;
+  --sidebar-header-bg: #0C1B28;
+  --sidebar-border: rgba(255, 255, 255, 0.09);
+  --sidebar-text: #A9BDD3;
+  --sidebar-text-active: #FFFFFF;
+  --sidebar-item-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-item-active: rgba(255, 255, 255, 0.11);
+
+  /* Borders */
+  --border-subtle: #E5EBF1;
+  --border-default: #D5DFE8;
+  --border-strong: #A8B8C7;
+  --border-focus: #2B67C7;
+
+  /* Typography Colors (All >= 4.5:1 on --surface-base) */
+  --text-strong: #111B24;
+  --text-default: #263442;
+  --text-muted: #556372;
+  --text-inverse: #FFFFFF;
+  --text-accent: #B54308;       /* 5.28:1 on #FFFFFF */
+  --text-accent-hover: #8F3405;
+
+  /* Action Accent (Button fills with white text >= 4.5:1) */
+  --accent-cta-bg: #C84B0B;     /* 4.68:1 with #FFFFFF */
+  --accent-cta-hover: #AD3E06;
+  --accent-soft-bg: rgba(255, 116, 46, 0.11);
+  --accent-soft-border: rgba(255, 116, 46, 0.28);
+
+  /* Semantic Statuses */
+  --state-success: #0F7A52;     /* 5.3:1 on #FFFFFF */
+  --state-success-bg: rgba(15, 122, 82, 0.10);
+  --state-success-border: rgba(15, 122, 82, 0.24);
+
+  --state-warning: #9A5800;     /* 5.6:1 on #FFFFFF */
+  --state-warning-bg: rgba(182, 106, 0, 0.11);
+  --state-warning-border: rgba(182, 106, 0, 0.26);
+
+  --state-info: #1E5BB8;        /* 6.4:1 on #FFFFFF */
+  --state-info-bg: rgba(30, 91, 184, 0.10);
+  --state-info-border: rgba(30, 91, 184, 0.24);
+
+  --state-danger: #B42318;      /* 6.4:1 on #FFFFFF */
+  --state-danger-bg: rgba(180, 35, 24, 0.10);
+  --state-danger-border: rgba(180, 35, 24, 0.24);
+
+  /* Chart Series Tokens */
+  --chart-sales: #102333;
+  --chart-purchases: #FF742E;
+  --chart-expenses: #7A8FA3;
+  --chart-grid: #E4EAF0;
+  --chart-axis: #A8B8C7;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Layout Dimensions */
+  --sidebar-width: 272px;
+  --sidebar-collapsed: 72px;
+  --header-height: 64px;
+  --content-max-width: 1600px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation & Shadows */
+  --shadow-xs: 0 1px 2px rgba(16, 35, 51, 0.04);
+  --shadow-sm: 0 2px 6px rgba(16, 35, 51, 0.06), 0 1px 2px rgba(16, 35, 51, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(16, 35, 51, 0.10), 0 2px 6px rgba(16, 35, 51, 0.05);
+  --shadow-lg: 0 20px 44px -8px rgba(16, 35, 51, 0.18), 0 6px 16px rgba(16, 35, 51, 0.08);
+  --shadow-ring: 0 0 0 3px rgba(43, 103, 199, 0.28);
+
+  /* Typography */
+  --font-sans: 'Peyda', 'Vazirmatn', 'IRANSansX', 'Tahoma', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;     /* 12px — strict minimum floor for WCAG readability */
+  --text-sm: 0.8125rem;   /* 13px */
+  --text-base: 0.875rem;  /* 14px */
+  --text-md: 1rem;        /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.375rem;    /* 22px */
+  --text-2xl: 1.625rem;   /* 26px */
+
+  /* Z-Index Scale */
+  --z-header: 40;
+  --z-scrim: 45;
+  --z-sidebar: 50;
+  --z-popover: 60;
+  --z-drawer: 70;
+  --z-modal: 80;
+  --z-toast: 90;
+  --z-skip: 100;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+}
+
+/* ==========================================================================
+   Dark Mode Design Tokens
+   ========================================================================== */
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --surface-canvas: #09111A;
+  --surface-base: #101B28;
+  --surface-subtle: #162435;
+  --surface-muted: #1E3045;
+  --surface-overlay: rgba(4, 9, 15, 0.72);
+  --surface-header: rgba(16, 27, 40, 0.90);
+
+  --sidebar-bg: #0B1520;
+  --sidebar-header-bg: #081018;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-text: #97AFC8;
+  --sidebar-text-active: #F5F8FC;
+  --sidebar-item-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-item-active: rgba(255, 116, 46, 0.14);
+
+  --border-subtle: rgba(213, 223, 232, 0.08);
+  --border-default: rgba(213, 223, 232, 0.14);
+  --border-strong: rgba(213, 223, 232, 0.26);
+  --border-focus: #60A5FA;
+
+  --text-strong: #F2F6FA;
+  --text-default: #D3DEE9;
+  --text-muted: #93A5B8;
+  --text-inverse: #0B1520;
+  --text-accent: #FF8C4D;       /* 7.5:1 on #101B28 */
+  --text-accent-hover: #FFA675;
+
+  --accent-cta-bg: #E05914;
+  --accent-cta-hover: #FF742E;
+  --accent-soft-bg: rgba(255, 116, 46, 0.15);
+  --accent-soft-border: rgba(255, 116, 46, 0.35);
+
+  --state-success: #34D399;
+  --state-success-bg: rgba(52, 211, 153, 0.13);
+  --state-success-border: rgba(52, 211, 153, 0.28);
+
+  --state-warning: #FBBF24;
+  --state-warning-bg: rgba(251, 191, 36, 0.13);
+  --state-warning-border: rgba(251, 191, 36, 0.30);
+
+  --state-info: #60A5FA;
+  --state-info-bg: rgba(96, 165, 250, 0.14);
+  --state-info-border: rgba(96, 165, 250, 0.30);
+
+  --state-danger: #F87171;
+  --state-danger-bg: rgba(248, 113, 113, 0.14);
+  --state-danger-border: rgba(248, 113, 113, 0.30);
+
+  --chart-sales: #60A5FA;
+  --chart-purchases: #FF8C4D;
+  --chart-expenses: #8FA4B8;
+  --chart-grid: rgba(213, 223, 232, 0.10);
+  --chart-axis: rgba(213, 223, 232, 0.24);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.46);
+  --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.60);
+  --shadow-ring: 0 0 0 3px rgba(96, 165, 250, 0.35);
+}

@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.tsbuildinfo
+.next/
+.vercel/
+.DS_Store
+supabase/.temp/

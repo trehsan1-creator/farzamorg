@@ -1,0 +1,45 @@
+{
+  "projectId": "3533924315719810829",
+  "projectName": "projects/3533924315719810829",
+  "title": "FARZAM ERP — Official Design System Showcase",
+  "visibility": "PRIVATE",
+  "designSystemAssetId": "9183bbd69b7246b0bd3b999b1c35de78",
+  "designSystemSource": ".stitch/DESIGN.md",
+  "screens": [
+    {
+      "id": "319d628aceaa41f2a951eccd9ca9909d",
+      "name": "projects/3533924315719810829/screens/9903528e970b4dc3bb1de324c0570823",
+      "title": "سیستم طراحی رسمی FARZAM ERP — Showcase Specimen",
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "htmlFile": "projects/3533924315719810829/files/769fd945a27e413f8aec88e0d2984952",
+      "screenshotFile": "projects/3533924315719810829/files/852e61f265ff43f7b0c1dd439685abd8"
+    },
+    {
+      "id": "660215976001568048",
+      "name": "projects/3533924315719810829/screens/660215976001568048",
+      "title": "DESIGN.md",
+      "deviceType": "AGNOSTIC",
+      "screenType": "DOCUMENT"
+    },
+    {
+      "id": "4745328487053087496",
+      "name": "projects/3533924315719810829/screens/4745328487053087496",
+      "title": "DESIGN.md — Peyda renderer rule",
+      "deviceType": "AGNOSTIC",
+      "screenType": "DOCUMENT"
+    }
+  ],
+  "brandAssets": {
+    "logo": "assets/brand/LOGO AF.png",
+    "palette": "assets/brand/palette color.png",
+    "fonts": [
+      "assets/fonts/Peyda-Regular.woff2",
+      "assets/fonts/Peyda-Medium.woff2",
+      "assets/fonts/Peyda-SemiBold.woff2",
+      "assets/fonts/Peyda-Bold.woff2",
+      "assets/fonts/Peyda-ExtraBold.woff2"
+    ]
+  },
+  "scope": "Design system and visual showcase only. No ERP operational pages created."
+}

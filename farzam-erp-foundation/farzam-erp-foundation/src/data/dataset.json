@@ -1,0 +1,440 @@
+{
+  "meta": {
+    "organization": "بازرگانی توسعه تجارت آتی فرزام ایرانیان",
+    "fiscalYear": "1404",
+    "fiscalStartJalali": "1404/01/01",
+    "fiscalEndJalali": "1404/12/29",
+    "currentMonthIndex": 8,
+    "vatQuarterLabel": "پاییز ۱۴۰۴",
+    "vatDeadlineJalali": "1404/10/30",
+    "vatDaysRemaining": 42,
+    "vatPrepaidIrr": 1000000000,
+    "lastSyncTime": "11:45",
+    "serverNode": "SRV-TEH-04",
+    "backupMinutesAgo": 35,
+    "version": "4.8.2"
+  },
+  "branches": [
+    { "id": "all", "name": "تمام شعب و شرکت‌های تابعه", "city": "کشوری" },
+    { "id": "teh", "name": "دفتر مرکزی تهران", "city": "تهران" },
+    { "id": "mhd", "name": "شعبه شرق (مشهد)", "city": "مشهد" },
+    { "id": "isf", "name": "شعبه صنعتی اصفهان", "city": "اصفهان" }
+  ],
+  "bankAccounts": [
+    {
+      "id": "bnk-01",
+      "bankName": "بانک ملت — شعبه مرکزی",
+      "accountNumber": "IR420120000000004829103841",
+      "branchId": "teh",
+      "currency": "IRR",
+      "balanceIrr": 24520000000,
+      "previousMonthBalanceIrr": 22400000000,
+      "status": "active"
+    },
+    {
+      "id": "bnk-02",
+      "bankName": "بانک تجارت — شعبه صنعتی",
+      "accountNumber": "IR180180000000001928374650",
+      "branchId": "isf",
+      "currency": "IRR",
+      "balanceIrr": 16800000000,
+      "previousMonthBalanceIrr": 15650000000,
+      "status": "active"
+    },
+    {
+      "id": "bnk-03",
+      "bankName": "بانک سامان — حساب ارزی/ریالی",
+      "accountNumber": "IR880560000000008374651920",
+      "branchId": "mhd",
+      "currency": "IRR",
+      "balanceIrr": 7600000000,
+      "previousMonthBalanceIrr": 7080000000,
+      "status": "active"
+    }
+  ],
+  "pettyCash": [
+    {
+      "id": "pc-teh",
+      "branchId": "teh",
+      "custodian": "س. مرادی",
+      "ceilingIrr": 2000000000,
+      "spentIrr": 1620000000
+    },
+    {
+      "id": "pc-mhd",
+      "branchId": "mhd",
+      "custodian": "ع. شریفی",
+      "ceilingIrr": 1200000000,
+      "spentIrr": 930000000
+    },
+    {
+      "id": "pc-isf",
+      "branchId": "isf",
+      "custodian": "ن. رحیمی",
+      "ceilingIrr": 800000000,
+      "spentIrr": 600000000
+    }
+  ],
+  "monthlyLedger": [
+    { "monthIndex": 0, "monthNameFa": "فروردین", "monthNameEn": "Farvardin", "salesIrr": 27000000000, "purchasesIrr": 20000000000, "expensesIrr": 12000000000, "isForecast": false },
+    { "monthIndex": 1, "monthNameFa": "اردیبهشت", "monthNameEn": "Ordibehesht", "salesIrr": 29000000000, "purchasesIrr": 22000000000, "expensesIrr": 12000000000, "isForecast": false },
+    { "monthIndex": 2, "monthNameFa": "خرداد", "monthNameEn": "Khordad", "salesIrr": 32000000000, "purchasesIrr": 25000000000, "expensesIrr": 13000000000, "isForecast": false },
+    { "monthIndex": 3, "monthNameFa": "تیر", "monthNameEn": "Tir", "salesIrr": 31000000000, "purchasesIrr": 24000000000, "expensesIrr": 13000000000, "isForecast": false },
+    { "monthIndex": 4, "monthNameFa": "مرداد", "monthNameEn": "Mordad", "salesIrr": 34000000000, "purchasesIrr": 28000000000, "expensesIrr": 14000000000, "isForecast": false },
+    { "monthIndex": 5, "monthNameFa": "شهریور", "monthNameEn": "Shahrivar", "salesIrr": 36000000000, "purchasesIrr": 29000000000, "expensesIrr": 14000000000, "isForecast": false },
+    { "monthIndex": 6, "monthNameFa": "مهر", "monthNameEn": "Mehr", "salesIrr": 37000000000, "purchasesIrr": 31000000000, "expensesIrr": 15000000000, "isForecast": false },
+    { "monthIndex": 7, "monthNameFa": "آبان", "monthNameEn": "Aban", "salesIrr": 39000000000, "purchasesIrr": 33000000000, "expensesIrr": 17000000000, "isForecast": false },
+    { "monthIndex": 8, "monthNameFa": "آذر", "monthNameEn": "Azar", "salesIrr": 42800000000, "purchasesIrr": 36000000000, "expensesIrr": 18250000000, "isForecast": false },
+    { "monthIndex": 9, "monthNameFa": "دی", "monthNameEn": "Dey", "salesIrr": 40000000000, "purchasesIrr": 34000000000, "expensesIrr": 18000000000, "isForecast": true },
+    { "monthIndex": 10, "monthNameFa": "بهمن", "monthNameEn": "Bahman", "salesIrr": 41000000000, "purchasesIrr": 35000000000, "expensesIrr": 18000000000, "isForecast": true },
+    { "monthIndex": 11, "monthNameFa": "اسفند", "monthNameEn": "Esfand", "salesIrr": 44000000000, "purchasesIrr": 37000000000, "expensesIrr": 19000000000, "isForecast": true }
+  ],
+  "invoices": [
+    {
+      "id": "inv-101",
+      "invoiceNumber": "SLS-1404-1081",
+      "kind": "sales",
+      "counterparty": "شرکت فولاد صنعت آذران",
+      "counterpartyTaxId": "10102938471",
+      "branchId": "teh",
+      "issueDateJalali": "1404/09/10",
+      "dueDateJalali": "1404/10/10",
+      "daysOverdue": 0,
+      "status": "partial",
+      "moadianTaxId": "A1404M99812041",
+      "moadianSynced": true,
+      "paidIrr": 5000000000,
+      "items": [
+        { "id": "li-1", "sku": "STL-402", "description": "ورق فولادی گرم ST37 ضخامت ۴ میلی‌متر", "qty": 400, "unit": "تن", "unitPriceIrr": 65000000, "vatRate": 0.1 }
+      ],
+      "notes": "تحویل در انبار مرکزی تهران با تضمین کیفیت"
+    },
+    {
+      "id": "inv-102",
+      "invoiceNumber": "SLS-1404-1074",
+      "kind": "sales",
+      "counterparty": "صنایع پلیمری کاوه پارس",
+      "counterpartyTaxId": "14003819204",
+      "branchId": "isf",
+      "issueDateJalali": "1404/09/05",
+      "dueDateJalali": "1404/10/05",
+      "daysOverdue": 0,
+      "status": "pending",
+      "moadianTaxId": "A1404M99811809",
+      "moadianSynced": true,
+      "paidIrr": 0,
+      "items": [
+        { "id": "li-2", "sku": "PLM-118", "description": "گرانول پلی‌اتیلن سنگین گرید بادی", "qty": 200, "unit": "تن", "unitPriceIrr": 70000000, "vatRate": 0.1 }
+      ]
+    },
+    {
+      "id": "inv-103",
+      "invoiceNumber": "SLS-1404-1029",
+      "kind": "sales",
+      "counterparty": "گسترش تجهیزات نوین شرق",
+      "counterpartyTaxId": "10380492115",
+      "branchId": "mhd",
+      "issueDateJalali": "1404/07/22",
+      "dueDateJalali": "1404/08/10",
+      "daysOverdue": 38,
+      "status": "overdue",
+      "moadianTaxId": "A1404M99781022",
+      "moadianSynced": true,
+      "paidIrr": 2600000000,
+      "items": [
+        { "id": "li-3", "sku": "EQP-901", "description": "مجموعه شیرآلات صنعتی فشار قوی", "qty": 150, "unit": "ست", "unitPriceIrr": 90909091, "vatRate": 0.1 }
+      ]
+    },
+    {
+      "id": "inv-104",
+      "invoiceNumber": "SLS-1404-0965",
+      "kind": "sales",
+      "counterparty": "پارس الکتریک خاورمیانه",
+      "counterpartyTaxId": "10101847293",
+      "branchId": "teh",
+      "issueDateJalali": "1404/06/18",
+      "dueDateJalali": "1404/07/05",
+      "daysOverdue": 73,
+      "status": "overdue",
+      "moadianTaxId": "A1404M99710054",
+      "moadianSynced": true,
+      "paidIrr": 500000000,
+      "items": [
+        { "id": "li-4", "sku": "ELC-304", "description": "تابلو برق فشار متوسط ۲۰ کیلوولت", "qty": 12, "unit": "دستگاه", "unitPriceIrr": 500000000, "vatRate": 0.1 }
+      ]
+    },
+    {
+      "id": "inv-105",
+      "invoiceNumber": "SLS-1404-0891",
+      "kind": "sales",
+      "counterparty": "گروه بازرگانی سپهر پارس",
+      "counterpartyTaxId": "10103748291",
+      "branchId": "teh",
+      "issueDateJalali": "1404/05/12",
+      "dueDateJalali": "1404/06/01",
+      "daysOverdue": 107,
+      "status": "overdue",
+      "moadianTaxId": "A1404M99640112",
+      "moadianSynced": true,
+      "paidIrr": 1250000000,
+      "items": [
+        { "id": "li-5", "sku": "CHM-220", "description": "حلال صنعتی تصفیه‌شده گرید A", "qty": 100, "unit": "بشکه", "unitPriceIrr": 46363636, "vatRate": 0.1 }
+      ],
+      "notes": "نیاز به ارسال اخطار کتبی و پیگیری حقوقی وصول"
+    },
+    {
+      "id": "inv-106",
+      "invoiceNumber": "SLS-1404-1090",
+      "kind": "sales",
+      "counterparty": "مجتمع معدنی کویر مرکزی",
+      "counterpartyTaxId": "10860192834",
+      "branchId": "isf",
+      "issueDateJalali": "1404/09/16",
+      "dueDateJalali": "1404/09/25",
+      "daysOverdue": 0,
+      "status": "paid",
+      "moadianTaxId": "A1404M99814420",
+      "moadianSynced": true,
+      "paidIrr": 13200000000,
+      "items": [
+        { "id": "li-6", "sku": "MNG-550", "description": "تسمه‌نقاله مقاوم به سایش عرض ۱۲۰۰", "qty": 60, "unit": "حلقه", "unitPriceIrr": 200000000, "vatRate": 0.1 }
+      ]
+    },
+    {
+      "id": "inv-201",
+      "invoiceNumber": "PRC-1404-4412",
+      "kind": "purchase",
+      "counterparty": "پتروشیمی خلیج فارس",
+      "counterpartyTaxId": "10100998877",
+      "branchId": "teh",
+      "issueDateJalali": "1404/09/18",
+      "dueDateJalali": "1404/10/18",
+      "daysOverdue": 0,
+      "status": "pending",
+      "moadianTaxId": "B1404P88192011",
+      "moadianSynced": true,
+      "paidIrr": 0,
+      "items": [
+        { "id": "li-7", "sku": "RAW-010", "description": "مواد اولیه پلیمری خوراک خط تولید", "qty": 500, "unit": "تن", "unitPriceIrr": 40000000, "vatRate": 0.1 }
+      ],
+      "notes": "در انتظار تأیید نهایی مدیریت مالی"
+    },
+    {
+      "id": "inv-202",
+      "invoiceNumber": "PRC-1404-4398",
+      "kind": "purchase",
+      "counterparty": "فولاد مبارکه اصفهان",
+      "counterpartyTaxId": "10260289464",
+      "branchId": "isf",
+      "issueDateJalali": "1404/09/08",
+      "dueDateJalali": "1404/10/02",
+      "daysOverdue": 0,
+      "status": "partial",
+      "moadianTaxId": "B1404P88187450",
+      "moadianSynced": true,
+      "paidIrr": 10520000000,
+      "items": [
+        { "id": "li-8", "sku": "RAW-024", "description": "کویل فولادی نورد سرد", "qty": 370, "unit": "تن", "unitPriceIrr": 60000000, "vatRate": 0.1 }
+      ]
+    }
+  ],
+  "payableCheques": [
+    {
+      "id": "chq-01",
+      "sayyadId": "8821034910293847",
+      "vendor": "پایابارهای البرز",
+      "branchId": "teh",
+      "amountIrr": 3150000000,
+      "dueDateJalali": "1404/09/22",
+      "daysUntilDue": 4,
+      "status": "registered_sayyad"
+    },
+    {
+      "id": "chq-02",
+      "sayyadId": "8821034910299104",
+      "vendor": "حمل‌ونقل بین‌المللی راه ابریشم",
+      "branchId": "mhd",
+      "amountIrr": 1970000000,
+      "dueDateJalali": "1404/09/24",
+      "daysUntilDue": 6,
+      "status": "registered_sayyad"
+    },
+    {
+      "id": "chq-03",
+      "sayyadId": "8821034910305518",
+      "vendor": "تأمین قطعات صنعتی پارس",
+      "branchId": "isf",
+      "amountIrr": 4200000000,
+      "dueDateJalali": "1404/10/08",
+      "daysUntilDue": 20,
+      "status": "issued"
+    }
+  ],
+  "auditDocuments": [
+    {
+      "id": "doc-01",
+      "code": "DOC-1404-0981",
+      "dateTimeJalali": "1404/09/18 09:40",
+      "txType": "دریافت حواله بانکی",
+      "txCategory": "inflow",
+      "counterparty": "شرکت فولاد صنعت آذران",
+      "branchId": "teh",
+      "amountIrr": 8920000000,
+      "actor": "ح. رضایی (خزانه‌داری)",
+      "status": "approved",
+      "notes": "تسویه بخشی از فاکتور SLS-1404-1081 از طریق ساتنا"
+    },
+    {
+      "id": "doc-02",
+      "code": "INV-1404-4412",
+      "dateTimeJalali": "1404/09/18 09:15",
+      "txType": "خرید مواد اولیه",
+      "txCategory": "outflow",
+      "counterparty": "پتروشیمی خلیج فارس",
+      "branchId": "teh",
+      "amountIrr": 12450000000,
+      "actor": "م. کاظمی (تأمین)",
+      "status": "pending_finance",
+      "notes": "ارسال به کارتابل مدیر مالی جهت امضای الکترونیک"
+    },
+    {
+      "id": "doc-03",
+      "code": "CHQ-882103",
+      "dateTimeJalali": "1404/09/17 16:30",
+      "txType": "صدور چک صیادی",
+      "txCategory": "outflow",
+      "counterparty": "پایابارهای البرز",
+      "branchId": "teh",
+      "amountIrr": 3150000000,
+      "actor": "م. کمالی (مدیریت مالی)",
+      "status": "posted",
+      "notes": "ثبت‌شده در سامانه صیاد با شناسه ۱۶ رقمی"
+    },
+    {
+      "id": "doc-04",
+      "code": "PET-1404-019",
+      "dateTimeJalali": "1404/09/17 13:10",
+      "txType": "تسویه هزینه ایاب‌وذهاب",
+      "txCategory": "outflow",
+      "counterparty": "دفتر مرکزی تهران",
+      "branchId": "teh",
+      "amountIrr": 185000000,
+      "actor": "س. مرادی (امور اداری)",
+      "status": "draft",
+      "notes": "پیوست قبض‌های سفر تکمیل نشده است"
+    },
+    {
+      "id": "doc-05",
+      "code": "REC-9910",
+      "dateTimeJalali": "1404/09/17 11:00",
+      "txType": "بازخوانی شاپرک",
+      "txCategory": "reconciliation",
+      "counterparty": "بانک ملت — شعبه مرکزی",
+      "branchId": "teh",
+      "amountIrr": null,
+      "actor": "سیستم خودکار",
+      "status": "needs_review",
+      "notes": "مغایرت در فایل تسویه شاپرک؛ نیازمند تطبیق دستی"
+    },
+    {
+      "id": "doc-06",
+      "code": "SLS-1404-1090",
+      "dateTimeJalali": "1404/09/16 15:20",
+      "txType": "ثبت فاکتور فروش رسمی",
+      "txCategory": "inflow",
+      "counterparty": "مجتمع معدنی کویر مرکزی",
+      "branchId": "isf",
+      "amountIrr": 13200000000,
+      "actor": "ف. بهرامی (فروش)",
+      "status": "approved",
+      "notes": "ارسال موفق به کارپوشه سامانه مودیان"
+    },
+    {
+      "id": "doc-07",
+      "code": "CHQ-882104",
+      "dateTimeJalali": "1404/09/16 12:05",
+      "txType": "صدور چک صیادی",
+      "txCategory": "outflow",
+      "counterparty": "حمل‌ونقل بین‌المللی راه ابریشم",
+      "branchId": "mhd",
+      "amountIrr": 1970000000,
+      "actor": "ع. شریفی (شعبه مشهد)",
+      "status": "posted"
+    },
+    {
+      "id": "doc-08",
+      "code": "TAX-1404-Q3",
+      "dateTimeJalali": "1404/09/15 17:45",
+      "txType": "علی‌الحساب ارزش افزوده",
+      "txCategory": "outflow",
+      "counterparty": "سازمان امور مالیاتی کشور",
+      "branchId": "teh",
+      "amountIrr": 1000000000,
+      "actor": "م. کمالی (مدیریت مالی)",
+      "status": "approved"
+    },
+    {
+      "id": "doc-09",
+      "code": "WH-PR-9031",
+      "dateTimeJalali": "1404/09/15 10:30",
+      "txType": "حواله خروج انبار",
+      "txCategory": "internal",
+      "counterparty": "انبار مرکزی اصفهان",
+      "branchId": "isf",
+      "amountIrr": null,
+      "actor": "ر. احمدی (انبار)",
+      "status": "needs_review",
+      "notes": "رسید نهایی بهای تمام‌شده ثبت نشده است"
+    },
+    {
+      "id": "doc-10",
+      "code": "DOC-1404-0975",
+      "dateTimeJalali": "1404/09/14 14:12",
+      "txType": "دریافت حواله بانکی",
+      "txCategory": "inflow",
+      "counterparty": "گسترش تجهیزات نوین شرق",
+      "branchId": "mhd",
+      "amountIrr": 2600000000,
+      "actor": "ح. رضایی (خزانه‌داری)",
+      "status": "approved"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-1",
+      "title": "فاکتور خرید در انتظار امضای مالی",
+      "body": "سند INV-1404-4412 (پتروشیمی خلیج فارس) نیاز به تأیید نهایی دارد.",
+      "timeJalali": "۱۴۰۴/۰۹/۱۸ ۰۹:۱۵",
+      "severity": "warning",
+      "read": false,
+      "targetRoute": "invoices"
+    },
+    {
+      "id": "ntf-2",
+      "title": "بدهی معوق بیش از ۹۰ روز",
+      "body": "فاکتور SLS-1404-0891 (گروه بازرگانی سپهر پارس) ۱۰۷ روز از سررسید گذشته است.",
+      "timeJalali": "۱۴۰۴/۰۹/۱۸ ۰۸:۰۰",
+      "severity": "danger",
+      "read": false,
+      "targetRoute": "invoices"
+    },
+    {
+      "id": "ntf-3",
+      "title": "همگام‌سازی موفق سامانه مودیان",
+      "body": "۸ صورت‌حساب الکترونیکی با وضعیت تأییدشده در کارپوشه ثبت شدند.",
+      "timeJalali": "۱۴۰۴/۰۹/۱۷ ۱۷:۳۰",
+      "severity": "success",
+      "read": true,
+      "targetRoute": "tax"
+    },
+    {
+      "id": "ntf-4",
+      "title": "مغایرت بازخوانی شاپرک",
+      "body": "سند REC-9910 نیازمند بررسی مبلغ تسویه در شعبه مرکزی است.",
+      "timeJalali": "۱۴۰۴/۰۹/۱۷ ۱۱:۰۵",
+      "severity": "info",
+      "read": false,
+      "targetRoute": "dashboard"
+    }
+  ]
+}

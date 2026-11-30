@@ -1,0 +1,71 @@
+# Project checkpoint
+Phase: 1 — official design system and visual showcase in Stitch only. Status: PASS for asset inspection, design-token registration, showcase generation and final HTML verification.
+Inputs: master context v2, design brief, `assets/brand/LOGO AF.png`, `assets/brand/palette color.png`, and Peyda weights 400–800.
+Stitch project: `projects/3533924315719810829` (new private project). Design system: `assets/27bac6f1cafb4c2b8cf05087a7f990b0`.
+Current task: design-system review gate. Scope remains design system and showcase only.
+Design approval: pending. Implementation, real-data processing and production release: not authorized.
+Record after each batch: timestamp, owner, screen IDs/links, state, coverage, decisions/rationale, open issues, next step.
+
+## Historical checkpoint — 2026-11-29 16:50 Asia/Tehran
+
+- Owner: Codex primary agent.
+- State: PASS for prerequisites, design foundation and dashboard generation. Dashboard visual refinement is in progress.
+- Evidence: `list_projects`, `create_project`, `upload_design_md`, `create_design_system_from_design_md`, `list_design_systems`, `get_project`, `list_screens`, `get_screen`, `download_file` and `update_screen` returned successfully. Dashboard screen `28293028e9ad451fa95081b6cfdd5d7c` exists. A transport error occurred during one generation call, then the screen appeared successfully.
+- Coverage: full matrix recorded in `docs/DESIGN_SCREEN_COVERAGE.md`.
+- Decisions: source brand colors sampled as `#122333`, `#FF742E`, `#E8DECD`; native RTL, Jalali labels, explicit currency, synthetic data, separate financial record types.
+- Refinement evidence: latest HTML file `12296215525288157883` contains the embedded original logo from `assets/brand/LOGO AF.png`, removes direct Tax Gov API/POS claims, and labels VAT as configurable. Stitch screenshot regeneration remained stale during verification, so visual parity after the HTML patch is still open.
+- Next step: review the refreshed dashboard in Stitch, then generate the remaining reference screens and responsive variants.
+
+## Checkpoint — 2026-11-30 Asia/Tehran — Design system reset
+
+- Previous Stitch designs were intentionally left untouched. A new private project was created for the approved design-system-only scope.
+- Stitch project: `projects/3533924315719810829`.
+- Design system asset: `assets/27bac6f1cafb4c2b8cf05087a7f990b0`.
+- Source document: `.stitch/DESIGN.md`, uploaded as screen `660215976001568048`.
+- Showcase screen: `319d628aceaa41f2a951eccd9ca9909d` (desktop design specimen). It contains the palette, Peyda hierarchy, token board, component states and expanded/collapsed/mobile navigation specimens.
+- Official assets inspected from `assets/brand/` and `assets/fonts/`. The showcase HTML was patched with the exact transparent logo PNG and embedded Peyda weights 400–800. Verification confirmed no Vazirmatn stylesheet remains in the final HTML.
+- Exact source palette: `#102333` (palette navy), `#122333` (logo pixel), `#FF742E`, `#E8DECD`.
+- Font verification: Stitch design-system metadata reports `headlineFontFamily`, `bodyFontFamily` and `labelFontFamily` as `Peyda`. The Showcase HTML in Stitch embeds the supplied Peyda WOFF2 data and applies `font-family: Peyda`; the Stitch native font picker does not expose Peyda, so the renderer rule is now explicit in `.stitch/DESIGN.md` and must be checked on every generated screen.
+- Font fix completed: the updated design system asset is `assets/9183bbd69b7246b0bd3b999b1c35de78`. It was applied to the showcase, producing refreshed screen sources `9903528e970b4dc3bb1de324c0570823` and `ee9fb635bbd84710873e7e7079cee912`. The refreshed HTML was downloaded from Stitch and verified to contain embedded `@font-face` data plus `font-family: Peyda` as the first rendered family.
+- UI/UX review: the showcase was audited for Persian-first hierarchy, heading wrapping, RTL alignment, controlled table overflow, 44px touch targets, mobile drawer clarity, explicit currency context and unavailable states. The review rules were added to `.stitch/DESIGN.md`, and the local showcase source received a CSS polish layer. Stitch returned a transport error during the full visual edit, and a later direct screen update returned `invalid argument`; the active Stitch screenshot therefore still needs a successful visual sync before this review can be marked PASS.
+- Continuation attempt: a first Dashboard generation request produced a new screen `874c4de806aa40e099294cacf09f6ee2`, but the result is another design-system showcase rather than an operational dashboard. A correction request also hit a Stitch transport error and the screen remained unchanged after polling. This screen is rejected for coverage. Next action is to regenerate the Dashboard once Stitch transport is healthy, then verify the title, operational modules and downloaded HTML before creating its mobile variant.
+- Local visual cleanup completed: `.stitch/showcase-patched.html` now removes repeated English parentheticals from headings, balances heading wrapping, protects LTR identifiers from breaking, normalizes heading sizes and keeps section content within its grid. The file contains both `farzam-ux-polish` and `farzam-visual-cleanup` layers. Stitch's active screenshot still requires a successful sync before the same cleanup can be marked applied in the cloud screen.
+- Scope checkpoint: no dashboard or operational ERP page was created in this project. Awaiting explicit design-system approval before any later screen work.
+
+- Verification note: the final HTML file is the authoritative patched showcase source. Stitch's screenshot artifact remains the generated visual snapshot because a local headless browser executable was unavailable for a second screenshot render.
+
+## Checkpoint — 2026-11-30 Asia/Tehran — Refined dashboard moved to new project
+
+- Owner: Codex primary agent. Scope remains Phase 1 design only; no implementation, migration, deployment or real data.
+- Source reviewed: `projects/3533924315719810829/screens/402aef7bf8944301b9f368483dd87801`.
+- New Stitch project: `projects/5755117050937236734` (PRIVATE), title `FARZAM ERP — Refined Dashboard & Design System`.
+- New design system: `assets/23faa9632c754a028e8d45a14ec3d20f`, created from `.stitch/DESIGN_REFINED.md` and tied to the source dashboard's palette, RTL rules, component states and responsive guidance.
+- New dashboard screen: `projects/5755117050937236734/screens/8ff9762ea23a4caaa63e0552db1f1469`.
+- Corrections applied: five prioritized KPIs; Persian-first title and controls; explicit synthetic-data marker; explicit Rial unit and comparison basis; 8/4 trend and attention layout; source-linked recent activity; internal bank-to-petty-cash transfer labeled as not an expense; VAT labeled as provisional; contained table overflow; responsive collapsed rail/mobile bottom actions; visible focus ring; no gradients or unsupported tax/API claims.
+- HTML verification: downloaded updated file `projects/5755117050937236734/files/2698362317641124489`; checks passed for `dir=rtl`, Persian title, `نمونه نمایشی`, `Peyda` family rule, VAT provisional state, internal-transfer warning and contained overflow.
+- Stitch limitation: design-system metadata exposes Plus Jakarta Sans as its native font enum even though the uploaded Design MD specifies Peyda. The dashboard HTML explicitly sets `font-family: Peyda` and preloads the supplied Peyda font URL; this must be rechecked when Stitch provides native Peyda support.
+- Open issue: Stitch's screenshot artifact remains generated/stale after HTML replacement; HTML is verified as the authoritative patched source. A fresh screenshot sync should be requested before final visual approval.
+- Next step: review the new project/screen in Stitch; if approved, create the mobile dashboard variant, then continue the five reference screens in the same design system.
+
+## Checkpoint — 2026-11-30 Asia/Tehran — Foundation dashboard implementation
+
+- Scope: `farzam-erp-foundation/farzam-erp-foundation` is now the active development foundation; earlier Stitch artifacts are not part of the implementation path.
+- Completed: supplied Peyda weights and logo are self-hosted under `public/`; dashboard derives bank, petty-cash, receivable, payable, VAT and period performance metrics; fiscal-year control is explicit and warns when sample data is unavailable; active-bank breakdown added; external tax wording is provisional/intermediary-aware; sidebar collapse and mobile drawer layering/scroll behavior corrected for RTL/LTR.
+- Verification: `npm run build` passed after TypeScript correction. No real backend, production deployment, migration or external tax integration was added.
+- Open boundary: fiscal year 1403 remains unavailable in the synthetic dataset; switching to it intentionally warns instead of fabricating figures. Route destinations outside dashboard remain foundation placeholders.
+- Next action: owner review of the running dashboard; only after acceptance continue with the next module.
+
+## Checkpoint — 2026-11-30 Asia/Tehran — Implementation authorization and Sales hardening
+
+- Owner authorization: local frontend implementation is approved for the foundation project. Backend/database, external integrations, deployment and real financial data remain gated.
+- Agent roles: `.codex/agents` is the canonical role directory; frontend engineer is active for assigned local UI slices, QA is read-only review for implementation artifacts, backend remains dormant until its phase, and finance/UX reviewers remain read-only. No `.agent` directory exists.
+- Completed in this batch: invoice creation no longer marks external intermediary submission or payment; invoice UI labels intermediary state separately and VAT text no longer hard-codes a permanent 10% claim. Build passed.
+- Next implementation order: (1) finish Sales/Invoice Builder with pro forma vs official invoice stages, delivery/acceptance, payment allocation and PDF preview; (2) Customer 360; (3) Expense Entry and evidence/reimbursement states; (4) Agent Review; then Treasury/Accounting foundations before any backend posting work.
+- Gate: do not start Supabase/Auth/RLS or real posting until the frontend slices and accounting contracts are reviewed and the backend phase is explicitly approved.
+
+## Checkpoint — 2026-11-30 Asia/Tehran — Sales document stages
+
+- Completed: Invoice Builder now distinguishes `proforma` and `official` document stages, exposes separate tabs, carries delivery status, and shows intermediary submission status independently. New internal invoices default to `not_submitted` and never imply payment or external acceptance.
+- Verification: `npm run build` passed.
+- Remaining Sales work: conversion workflow, delivery/acceptance action, payment allocation records, external-status history, and dedicated A4 invoice/pro forma previews.
+- Next action: add explicit conversion and acceptance transitions while retaining synthetic fixtures and no external writes.

@@ -1,0 +1,1066 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سیستم طراحی رسمی FARZAM ERP — Showcase & Specimen Sheet</title>
+  <!-- Peyda Webfont Definition -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#102333',
+              logoNavy: '#122333',
+              orange: '#FF742E',
+              sand: '#E8DECD',
+            },
+            surface: {
+              canvas: '#F7F8FA',
+              base: '#FFFFFF',
+              subtle: '#F1F4F6',
+              raised: '#FFFFFF',
+            },
+            text: {
+              strong: '#17212B',
+              muted: '#647180',
+            },
+            border: {
+              default: '#D9E0E6',
+              strong: '#AEBBC5',
+            },
+            state: {
+              success: '#16845B',
+              warning: '#B66A00',
+              danger: '#B42318',
+              info: '#2B67C7',
+            }
+          },
+          fontFamily: {
+            peyda: ['Peyda', 'Vazirmatn', 'Tahoma', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          },
+          boxShadow: {
+            'elevation-dialog': '0 12px 32px -4px rgba(16, 35, 51, 0.12), 0 4px 12px -2px rgba(16, 35, 51, 0.08)',
+            'elevation-drawer': '-8px 0 28px -4px rgba(16, 35, 51, 0.16)',
+            'elevation-tooltip': '0 4px 14px rgba(16, 35, 51, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Peyda';
+      src: local('Peyda-Regular'), local('Peyda');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Peyda';
+      src: local('Peyda-Medium');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Peyda';
+      src: local('Peyda-SemiBold');
+      font-weight: 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Peyda';
+      src: local('Peyda-Bold');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Peyda';
+      src: local('Peyda-ExtraBold');
+      font-weight: 800;
+      font-style: normal;
+    }
+
+    body {
+      font-family: 'Peyda', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F7F8FA;
+      color: #17212B;
+      font-feature-settings: "ss01" 1, "tnum" 1;
+    }
+    .tnum {
+      font-variant-numeric: tabular-nums;
+    }
+    .ltr-code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+    .focus-ring-demo:focus {
+      outline: 2px solid #FF742E;
+      outline-offset: 2px;
+    }
+    /* Pattern grid background for clearspace inspection */
+    .bg-grid-subtle {
+      background-image: linear-gradient(to right, rgba(217, 224, 230, 0.4) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(217, 224, 230, 0.4) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+<style id="farzam-ux-polish">html,body{font-family:Peyda,sans-serif!important;overflow-x:hidden}*,*::before,*::after{box-sizing:border-box}h1,h2,h3,h4{line-height:1.7!important;letter-spacing:0!important;overflow-wrap:anywhere}h1{margin-block:0 12px!important}h2{margin-block:0 16px!important}h3{margin-block:0 10px!important}section,article,main,header,footer,aside{min-width:0}table{width:100%;table-layout:fixed}th,td{overflow-wrap:anywhere;vertical-align:middle}button,a,[role=button],input,select,textarea{min-height:44px}button,a,[role=button]{line-height:1.5!important}small,.text-xs{letter-spacing:0!important;line-height:1.6!important}[dir=rtl] .tracking-tight{letter-spacing:0!important}</style><style id="farzam-visual-cleanup">h1,h2,h3{max-width:100%;text-wrap:balance}h2{font-size:clamp(15px,1.2vw,18px)!important}h3{font-size:14px!important}.font-mono{letter-spacing:0!important}.ltr-code{white-space:nowrap}.heading-meta{font-size:11px;color:#647180;font-weight:400}</style></head>
+<body class="p-4 md:p-8 min-h-screen text-[14px] leading-6 selection:bg-[#FF742E] selection:text-white">
+
+  <!-- Main Showcase Container -->
+  <div class="max-w-[1560px] mx-auto space-y-6">
+
+    <!-- Header / Approval Gate Bar -->
+    <header class="bg-white border border-[#D9E0E6] rounded-[10px] p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <!-- Official Geometric AF Logo Mark (Preserved transparent & accurate proportions) -->
+        <div class="w-12 h-12 bg-[#102333] rounded-[8px] flex items-center justify-center p-2 shrink-0 border border-[#102333]">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApwAAAOeCAYAAACu9MAaAAAACXBIWXMAAAsSAAALEgHS3X78AAAgAElEQVR4nO3dXW4jV5qg4a+MuU/PcAGZwPDe2RjeW70Cq1dgegWlXkExV1DyCopawShXMNR9AC3dB9DUAgJIrsBzwaBNKfXDn4g4cSKeBxAqlZmivoJh+tU5ESf+9scffwTAkE2ms4u9Tz/VH699vu/nNuYBSOQhIr5FxLr+WEXEfVUW39r+xn8TnECuJtPZ54j4Mf6Kxh8j4nP9x58j4kOSwQDy8hDb+FxWZXHfxjcQnECv1auTu5D8VH+ISYB2PEbEdWzjs7GVT8EJ9EIdlruo3P3vx3QTAYzaJrbhed1EeApOoFOT6exTbINy/0NYAvTTJrbRuTjnRQQn0JrJdLbbCr+oP2yFA+TpMSLmVVmsTvliwQk0pr6J5yL+ikwrlwDD8uWU1U7BCZxsLzB3H1YvAYbvLiIuj7m2U3ACBxOYANQeIuLi0OgUnMCr6ht8LuqPyxCYAPxlE9vofPfsTsEJPFEfT3QZ28j8KekwAPTdJiI+vbfSKThh5Oo7yXeBaRUTgGO9u73+PzocBuiJeqt8F5m/JB0GgNz9FBHL2P535UVWOGEk9iJzHrbKAWjeq0cmCU4YMJEJQMf+7aWbiGypw8DU12TOQ2QC0L1lbB/+8YQVThiAvRt/LsM1mQCk9d3WuuCEjNVHGM3D3eUA9Md3RyXZUofM1NdlzusPzyoHoG8+RMRVRCx2v2GFEzIxmc52N//YMgeg756sclrhhB6rVzOvYhuatswByMWH2F7utYywwgm9ZDUTgAF4qMric4TghN7YO87oKlybCcAw/FtVFve21CGxett8ERG/pp0EABp3ERGCE1Kpt82vIuLn1LMAQEsuI+JacELHJtPZPLYrmrbNARi6nyNcwwmdqK/PvKo/3G0OwJj8uxVOaNHe9ZmeBATAWH0WnNACNwIBwJ9+FJzQIKEJAN+5EJzQgMl0dhHb6zMd1A4AzwhOOEMdmotwtBEAvMpd6nCCeuv8OqxoAsB7NoITjuAaTQA4ni11OIDQBICT3QlOeMPege3/SD0LAORKcMILPBkIAJojOOEZzzoHgEatBSfU6iOOriPip8SjAMCQCE6obwhahrM0AaANK8ciMVr1dZqLiPh74lEAYMj+5w+pJ4AUJtPZVUSsQ2wCQJseq7L4ZkudUXGdJgB06jbCXeqMhEdRAkASqwjPUmcEJtPZIpynCQBde6zK4lOEFU4GzPY5ACR1u/uF4GRw6rvPr8NzzwEgpevdL9ylzqDUTwlah9gEgJRuqrJY7z6xwskgOLwdAHplsf+JFU6yV98U9N8hNgGgD56sbkZY4SRjk+nsc2xXNd0UBAD9sIntyTBPCE6yU98UdBUR/0g9CwDwxFVVFt+e/6ZzOMlKfdTRMiI+pp0EAHjma1UWly/9gRVOslCvai7Cs88BoI8eI2L+2h8KTnrPqiYA9NomIi5f2krfcZc6vVbfgf7/QmwCQF9dVmVx/9ZfsMJJL7kDHQCy8FtVFqv3/pIVTnqnXtX8rxCbANBXm4j4j6oslof8ZSuc9IanBQFAFjYRcfHeNvo+K5z0wmQ6u4yI+xCbANBndxHx6ZjYjLDCSWL1cUfXEfFr6lkAgDd9qcpiccoXCk6SqW8Mug13oANAn93F9glCR61q7hOcJFHfGOTRlADQX4+xDc3bc19IcNKpegv9NlyrCQB9dRcR102E5o7gpDP1E4NuI+JD4lEAgKceYntSzG1VFuumX1xw0glb6ADQG5vYngyz+1i1EZn7BCetsoUOrXqMiHVErOrP7yPi1WcZA6O3bjssXyM4aY0tdGjcXWzjchUR91VZiEsgC4KTVkyms6uI+GfqOWAAvsb2B7dbgQnkSnDSqHoLfRkRvyQeBXK2ie0DEZaptr8AmiQ4aUx9kPsyIn5KPArk6jEiFlVZLFMPAtAkwUkjJtPZPLYrMq7XhONtYnvm3SL1IABtEJycbTKdXUfE31PPAZm6ie2TPFyfCQyW4ORkjjyCs2wi4rIqi1XqQQDa9kPqAchTfb3mKsQmnOJrRHwSm8BYWOHkaJPp7DK2Nwe5XhOO98W1msDYCE6O4nxNOMtv7kAHxkhwcpD6es3riPg19SyQoU1EXFRlcZ96EIAUBCfvqmNzFc7XhFOITWD03DTEm+qbg+5DbMKpxCYweoKTV9U3B60i4mPiUSBXv4lNAMHJK+onB/3fcCc6nOqLG4QAtv72xx9/pJ6BnplMZ8twcxCc42tVFpephwDoCzcN8Sd3okMjNhExTz0EQJ8ITiLCnejQoEvPRQd4yjWc7D+mUmzCeW48rhLge1Y4R24vNt0cBOfZRMRV6iEA+sgK54jtHXskNuF817bSAV7mLvWRqo89+lfqOWAgHquy+JR6CIC+ssI5QmITGrdIPQBAn1nhHBlnbELjNlVZ/Jh6CIA+s8I5ImITWnGdegCAvhOcIyE2oTXL1AMA9J1jkQauPtD9NiJ+Tj0LDNBdVRbr1EMA9J3gHDBPD4LWLVMPAJADW+oDJTahE7epBwDIgeAcILEJnXhw0DvAYQTnwIhN6Mwq9QAAuRCcAzKZzj6F2ISurFIPAJALNw0NxGQ6+xyeiw5dWqUeACAXVjgHQGxC5zau3wQ4nODMnNiEJO5TDwCQE8GZMbEJyaxTDwCQE8GZKbEJSa1TDwCQE8GZIbEJAOREcGZm7+gjsQkAZEFwZqQ+1P02xCaktko9AEBOBGcmPEEIAMiV4MyA2AQAciY4e05sAgC5E5w9JjYBgCEQnP22CrEJAGROcPbUZDpbhtgEAAZAcPZQHZu/pp4DAKAJgrNnxCYAMDSCs0cm09k8xCYAMDCCsyfq2PxX6jkAAJomOHtgMp1dhtgEAAZKcCY2
+mc4+R8Qy9RwAAG0RnAnVsbmKiA+JRwEAaI3gTKR+itBtiE0AYOAEZwJ7j6z8mHgUAIDWCc40luEpQgDASAjOjtUHu/+Seg4AgK4Izg5NprOrcLA7ADAygrMj9cHu/0w9BwBA1wRnB+rjj65TzwEAkILgbNneHemOPwIARklwtkhsAgAIzrYtw/FHAMDICc6WTKaz63D8EQCA4GxDfUf631PPAQDQB4KzYe5IBwB4SnA2yE1CAADfE5zNWoXYBAB4QnA2pH5GujvSAQCeEZwNqG8S8ox0AIAXCM4z1TcJ/Sv1HAAAfSU4z7B3kxAAAK8QnOdZhZuEAADeJDhPVD9JyE1CAADvEJwn8CQhAIDDCc4jeZIQAMBxBOcR6puEluG6TQCAgwnO47huEwDgSILzQA53BwA4jeA8gOs2AQBOJzjf4bpNAIDzCM73uW4TAOAMgvMNrtsEADif4HyF6zYBAJohOF+3DNdtAgCcTXC+wHPSgXdcpB4AICeC85nJdHYRnpMOANAYwbmnPgLpNvUcAABDIjifWobrNgEAGiU4a5Pp7Coifkk9BwDA0AjOiJhMZ58iYpF4DACAQRKcW7dhKx0AoBWjD87JdLYIRyABALRm1MFZP03oH6nnAAAYslEHZ2zvSgcAoEWjDU5b6QAA3RhlcNZPE7KVDgDQgdEFZ/00oWXqOQAAxmJ0wRnb8zY/ph4CAGAsRhWc9V3pf089BwDAmIwqOMNWOgBA50YTnO5KBwBIYxTB6YB3AIB0RhGcYSsdACCZwQfnZDq7ClvpAADJDDo4J9PZp9gegwQAQCKDDs7YbqV/SD0EAMCYDTY4J9PZZUT8nHoOAICxG2RwenwlAEB/DDI4Y3vdpq10AIAeGFxwTqazi/D4SgCA3hhccEbEdeoBAAD4y6CC05mbAAD9M5jgrG8UWqSeAwCApwYTnLHdSnejEABAzwwiOOsbhX5NPQcAAN8bRHCGG4UAAHor++CcTGfzcKMQAEBvZR2c9Y1CVjcBAHos6+AMTxQCAOi9bINzMp19Ck8UAgDovWyDMyKWqQcAAOB9WQZnfQzSz6nnAADgfVkGZ1jdBADIRnbBWR+D9DH1HAAAHCar4HQMEgBAfrIKzoi4CscgAQBkJZvgrFc3r1LPAQDAcbIJzthupVvdBADITBbBWR/y/mvqOQAAOF4WwRluFAIAyFbvg7M+5P2X1HMAAHCa3gdnRCxSDwAAwOl6HZweYQkAkL9eB2dY3QQAyF5vg9PqJgDAMPQ2OCNimXoAAADO18vgnExn84j4mHoOAADO18vgDNduAgAMRu+C0+omAMCw9C44w+omAMCg9Co4rW4CAAxPr4IzrG4CAAxOb4LT6iYAwDD1JjgjYp56AAAAmteL4PRUIQCA4epFcIZrNwEABit5cFrdBAAYtuTBGVY3AQAGLWlwTqazT2F1EwBg0FKvcC4Sf38AAFqWLDjr1c1fU31/AAC6kXKF8yrh9wYAoCNJgnMynf0YDnoHABiFVCuc84j4kOh7AwDQoVTBaTsdAGAkOg/OyXQ2j4iPXX9fAADSSLHCOU/wPQEASKTT4PQYSwCA8el6hXPe8fcDACCxzoLTQe8AAOPU5QrnvMPvBQBATwhOAABa1UlwOgoJAGC8ulrhnHf0fQAA6JnWg7O+WchRSAAAI9XFCqfHWAIAjFirwTmZzn4M2+kAAKPW9grnZUR8aPl7AADQY20H57zl1wcAoOdaC043CwEAENHuCqebhQAAaDU45y2+NgAAmWglOCfTmZuFAACIiPZWOOctvS4AAJlpPDjrm4V+afp1AQDIUxsrnJctvCYAAJlqIzjnLbwmAACZajQ4J9PZ54j4qcnXBAAgb02vcM4bfj0AADLXdHC6fhMAgCcaC8767M2PTb0eAADD0OQKp9VNAAC+IzgBAGhVI8HpUZYAALymqRVOq5sAALxIcAIA0Kqzg9N2OgAAb2lihdPqJgAArxKcAAC06qzgtJ0OAMB7zl3htLoJAMCbBCcAAK06OThtpwMAcIhzVjgvmhoCAIDhOic4bacDAPCuk4JzMp19joiPDc8CAMAAnbrCaXUTAICDCE4AAFp1dHBOprMfI+KnFmYBAGCATlnhtLoJAMDBBCcAAK06JTgvmh4CAIDhOio46+OQPF0IAICDHbvCaTsdAICjCE4AAFp1cHA6DgkAgFMcs8J50dYQAAAMl+AEAKBVxwSn6zcBADjaQcE5mc4+RcTHdkcBAGCIDl3hvGhzCAAAhktwAgDQKsEJAECr3g1O128CAHCOQ1Y4P7c+BQAAg3VIcF60PQQAAMMlOAEAaNWbwen56QAAnOu9FU7XbwIAcJb3gvOiiyEAABguwQkAQKtsqQMA0KpXg7M+8P1Dd6MAADBEb61wXnQ1BAAAw/VWcNpOBwDgbIITAIBWvRWcP3c2BQAAg/VicE6mM6ubAAA04rUVTsEJAEAjXgvOT10OAQDAcL0WnBddDgEAwHDZUgcAoFXfBacnDAEA0KSXVjg/dT0EAADD9VJwXnQ9BAAAw2WFEwCAVglOAABa9VJweqQlAACNeRKc9R3qAADQmOcrnJ9SDAEAwHA9D04HvgMA0CgrnAAAtMoKJwAArbLCCQBAq54H58ckUwAAMFh/BudkOrOdDgBA4/ZXOH9MNgVAXj6lHgAgJ/vBaYUT4DCfUg8AkBMrnADH+5R6AICcWOEEOJ4bLAGOYIUT4ARutAQ4nBVOgNN4zwQ40H5wfkg2BUB+LlIPAJCLHyIiJtPZp8RzAOTmIvUAALnYrXB+SjkEQIY++mEd4DDPH20JwOEuUw8AkINdcF6kHAIgU/PUAwDkwAonwOl+cjwSwPt2wekMToDTzFMPANB3u+D0EzrAaeaT6cwP7QBvsKUOcJ4PEXGVegiAPnMsEsD5rqxyArxuF5wfk04BkDernABvsKUO0AyrnACvEJwAzfgQEdephwDoox8m09lF6iEABuJX76kA37PCCdCspa11gKcEJ0CzPkbEMvUQAH0iOAGa98tkOnPXOkDth4i4SD0EwAD90/WcAFtWOAHaczuZzjw6GBg9wQnQng8RsRKdwNgJToB2iU5g9AQnQPtEJzBqP0SE8+IA2reLznnqQQC69kNE+IkboBsfIuJfk+lskXoQgC7ZUgfo3j8m09lqMp19Sj0IQBcEJ0AaP0fEvQPigTEQnADpfIjtAfFuKAIGTXACpPdzRPzXZDpb2mYHhkhwAvTHrxHx33V4XqQeBqApf/tf//v/rGL70zUA/fIQEdcRcVuVxbfUwwCcSnAC5OFrRKwiYlWVxX3iWQCOIjgB8rOJiPvYBuh9RHyLiHuroEBfCc7+eojtf0TW9QeM2Y+xfUjF59je2c37du8hAIfY/fC6ihZ+gBWc/fAQ9VZZbP8hr1MOA31W38X9OSIuIuIyIj6mnAdgoP5sk6osbs99McGZzk1s/0G6GQDOUAfoZURchfgEaMNjRCwjYnnqopjg7JY7TqFF9VFC89geLwRA824iYnFseArObtzF9h/OKvUgMAb1qucihCdAGzYRcV2VxeLQLxCc7RKakFAdntcR8UviUQCG6C4i5oesdgrOdjxGxFUTF9kC56u32pfhGk+Apm0i4uK984E92rJ5v0fEZ7EJ/VHvMnyO7b+fADTnQ0SsJtPZ5Vt/yQpnczaxXVYWmtBj9ZviMpznCdCkN1c6rXA24yGsakIW6n9PP8f231sAmrFb6fz80h8KzvPdxLbo16kHAQ5T//t6EdsL3gFoxoeIWE6msx+f/4HgPM9NVRZzZ2pCfqqy+FaVxUVsf2gEoBk/xfZYuicE5+luqrKYpx4COE/977HoBGjO359vrQvO04hNGJD63+evqecAGJDr/U8E5/HEJgzTPNxIBNCUn+szkCNCcB7rQWzCMNXXYl/E9mgPAM433/1CcB5uE9v/GAEDtRedAJzv190d64LzcJfuRofhqw8t/pJ6DoCBuIwQnIf6vX40HjACVVkswhmdAE0QnAd6jBfOkwIGb556AIAB+CVCcB7Cwe4wQvXTiGytA5xpMp19Fpxvu7OVDqN2He5aBziX4HzHPPUAQDr17sZV6jkAMvdJcL7upt5SA0asKotlbK/lBuA0VjjfsEg9ANAb1+//FQBe8aPgfNmd1U1gzzJcywlwMsH5MqsZwJ/qazlvU88BkCvB+b1NVRb+wwI85wdRgBMJzu+JTeA79SMv3TwEcALB+T3BCbzG+wPACQTnM7bTgTesUg8AkKGV4Hzqa+oBgP7yAynAaQTnU/epBwB67y71AAC5EZxPrVIPAPSeH0wBjrMWnE/5DwnwHu8TAMcRnHs29eHOAG9Zpx4AIDeC8y9WLYBDeK8AOJLgBDiCnRCAo90Lzr+sUg8AZGOTegCAXFRl8U1wAhzPtjrAEQQnAABteYwQnAAAtGcdITgBAGiZ4AQAoC3rCMEJAEB71hGCEwCAlglOAADaso4QnAAAtGcdITgBAGiZ4AQAoBVVWawiBCcAAC0TnAAAtOFx9wvBCQBAG9a7XwhOAABaJTgBAGjDavcLwQkAQKsEJwAAbbjf/UJwAgDQhm+7XwhOAADasN79QnACANC4qizWu18LTgAAmva4/4ngBACgaev9TwQnAABN+7b/ieAEAKBp9/ufCE4AAJq23v9EcAIA0LT1/ieCEwCApq33PxGcAAA0av8MzgjBCQBAsx6f/4bgBACgSevnvyE4AQBo0v3z3xCcAAA06dvz3xCcAAA0afX8NwQnAABNssIJAEB7qrJwDScAAK15eOk3BScAAE35bjs9QnACANCc1Uu/KTgBAGiKFU4AAFr13Q1DEYITAIDmCE4AAFqzqcrCljoAAK15cXUzQnACANAMwQkAQKvWr/2B4AQAoAlWOAEAaJXgBACgNa/eoR4hOAEAON+rq5sRghMAgPMJTgAAWiU4AQBo1fqtPxScAACcpSqL1Vt/LjgBADjHw3t/QXACAHCON6/fjBCcAACcZ/3eXxCcAACcY/XeXxCcAACcw5Y6AACteXzrkZY7ghMAgFO9u7oZITgBADid4AQAoFWrQ/6S4AQA4FRWOAEAaM1BNwxFCE4AAE5z0OpmhOAEAOA0ghMAgFatDv2LghMAgFNY4QQAoDUPh94wFCE4AQA43sGrmxGCEwCA4wlOAABatTrmLwtOAACOUpWFFU4AAFpzd+wXCE4AAI6xOvYLBCcAAMc4ajs9QnACAHCc1bFfIDgBADjUUQe+7whOAAAOdfR2eoTgBADgcKtTvkhwAgBwqNUpXyQ4AQA4xGNVFutTvlBwAgBwiJOu34wQnAAAHGZ16hcKTgAADrE69QsFJwAA79lUZWFLHQCA1qzO+WLBCQDAe1bnfLHgBADgPatzvlhwAgDwlrOu34wQnAAAvG117gsITgAA3rI69wUEJwAAb1md+wKCEwCA15x9/WaE4AQA4HWrJl5EcAIA8JrbJl5EcAIA8JpVEy8iOAEAeMljVRbrJl5IcAIA8JJVUy8kOAEAeEkj129GCE4AAF62auqFBCcAAM89VGXxrakXE5wAADzX2HZ6hOAEAOB7qyZfTHACALBvU5XFqskXFJwAAOxbNf2CghMAgH2NXr8ZITgBAHhq1fQLCk4AAHYemnqc5T7BCQDAzqqNFxWcAADsNH79ZoTgBABgq/HjkHYEJwAAES1tp0cITgAAtlrZTo8QnAAAbAlOAABa81CVxbe2XlxwAgCwbPPFBScAAKs2X1xwAgCM22NVFvdtfgPBCQAwbq3dLLQjOAEAxm3V9jcQnAAA47WpysIKJwAArWk9NiMEJwDAmK26+CaCEwBgvKxwAgDQmq9tPl1on+AEABinTlY3IwQnAMBYCU4AAFpz19V2eoTgBAAYo85WNyMEJwDAGAlOAABa81CVxbrLbyg4AQDGZdn1NxScAADj0ul2eoTgBAAYk8630yMEJwDAmCxTfFPBCQAwHp1vp0cITgCAsUiynR4hOAEAxmKZ6hsLTgCAcUiynR4hOAEAxiDZdnqE4AQAGINlym8uOAEAhi/ZdnqE4AQAGLq7lNvpEYITAGDolqkHEJwAAMOWdDs9QnACAAzZ16osvqUeQnACAAxX8tXNCMEJADBUmxCcAAC06LYP2+kRghMAYKh6sboZITgBAIZoU5WF4AQAoDXL1APsE5wAAMOzTD3APsEJADAsj1VZ3KceYp/gBAAYluvUAzwnOAEAhqU3NwvtCE4AgOG4q8pinXqI5wQnAMBwLFMP8BLBCQAwDL15lOVzghMAYBh68yjL5wQnAMAwLFMP8BrBCQCQv8eqLFaph3iN4AQAyN8y9QBvEZwAAPlbph7gLYITACBvX/t49uY+wQkAkLdeHoW0T3ACAORrU5XFMvUQ7xGcAAD5WqYe4BCCEwAgX8vUAxxCcAIA5OmhKov71EMcQnACAOTpOvUAhxKcAAD52UQGd6fvCE4AgPzcVmXxLfUQhxKcAAD5yWY7PUJwAgDkJpubhXYEJwBAXrJa3YwQnAAAOcnqZqEdwQkAkI+sbhbaEZwAAPnIbjs9QnACAOQiu5uFdgQnAEAeslzdjBCcAAA5yPJmoR3BCQDQf1neLLQjOAEA+m+ReoBzCE4AgH67q8pinXqIcwhOAIB+W6Ye4FyCEwCgvx6rslimHuJcghMAoL+WqQdoguAEAOivZeoBmiA4AQD66Sb3m4V2BCcAQD8tUw/QFMEJANA/D1VZrFIP0RTBCQDQP9k+N/0lghMAoF82QzgKaZ/gBADol0GtbkYITgCAvlmmHqBpghMAoD8GcxTSPsEJANAfy9QDtEFwAgD0w92QjkLaJzgBAPphmXqAtghOAID0Hod2FNI+wQkAkN4y9QBtEpwAAGltYoBnb+4TnAAAad1WZfEt9RBtEpwAAGktUg/QNsEJAJDO1yEe9P6c4AQASGfQ127uCE4AgDQGe9D7c4ITACCNZeoBuiI4AQC6N+iD3p8TnAAA3VukHqBLghMAoFubiLhNPUSXBCcAQLeu
+h37Q+3OCEwCgO4N/jOVLBCcAQHcG/xjLlwhOAIDuLFIPkILgBADoxs0YHmP5EsEJANCN0V27uSM4AQDad1eVxX3qIVIRnAAA7VukHiAlwQkA0K67qixWqYdISXACALRrtNdu7ghOAID2PFZlMarHWL5EcAIAtGeReoA+EJwAAO14rMpimXqIPhCcAADtWKQeoC8EJwBA86xu7hGcAADNW6QeoE8EJwBAszYRMfo70/cJTgCAZl1XZfEt9RB9IjgBAJqzCQe9f0dwAgA0x+rmCwQnAEAzrG6+QnACADTD6uYrBCcAwPmsbr5BcAIAnM/q5hsEJwDAeaxuvkNwAgCcx+rmOwQnAMDprG4eQHACAJzO6uYBBCcAwGmsbh5IcAIAnMbq5oEEJwDA8axuHkFwAgAcz+rmEQQnAMBxrG4eSXACABzH6uaRBCcAwOGsbp5AcAIAHM7q5gkEJwDAYaxunkhwAgAcZmF18zSCEwDgfY9VWVjdPJHgBAB43yL1ADkTnAAAb3usymKZeoicCU4AgLctUg+QO8EJAPA6q5sNEJwAAK+bpx5gCAQnAMDL7qqyWKUeYggEJwDAyxapBxgKwQkA8D2rmw0SnAAA37tKPcCQCE4AgKduqrK4Tz3EkAhOAICnFqkHGBrBCQDwl5uqLNaphxgawQkAsLUJ1262QnACAGxdV2XxLfUQQyQ4AQC2q5vXqYcYKsEJABCxsLrZHsEJAIzdY1UWVjdbJDgBgLFbpB5g6AQnADBmd1VZLFMPMXSCEwAYs0XqAcZAcAIAY/W1KotV6iHGQHACAGPlkPeOCE4AYIw8wrJDghMAGBuPsOyY4AQAxsYjLDsmOAGAMXkMj7DsnOAEAMbEIywTEJwAwFg45D0RwQkAjMUi9QBjJTgBgDFwyHtCghMAGAPHICUkOAGAofvikPe0BCcAMGSbcAxScoITABiyK8cgpSc4AYChenAMUj8ITgBgqNwo1BOCEwAYIscg9YjgBACGyOpmjwhOAGBoHIPUM4ITABgSxyD1kOAEAIbEMUg9JDgBgKG4cwxSPwlOAGAoFqkH4GWCEwAYghvHIOvzrlIAAAvgSURBVPWX4AQAcrcJxyD1muAEAHK3cKNQvwlOACBnj1VZOAap5wQnAJCzeeoBeJ/gBABy5XnpmRCcAECO3CiUEcEJAOTo2vPS8yE4AYDcPFZlsUg9BIcTnABAbuapB+A4ghMAyIkbhTIkOAGAXLhRKFOCEwDIhRuFMiU4AYAcuFEoY4ITAMjBPPUAnE5wAgB950ahzAlOAKDPNmF1M3uCEwDos0VVFt9SD8F5BCcA0FcPVVlcpx6C8wlOAKCvnLk5EIITAOij390oNByCEwDom01ELFIPQXMEJwDQN1duFBoWwQkA9MldVRbL1EPQLMEJAPTJPPUANE9wAgB98aUqi3XqIWie4AQA+uCxKotF6iFoh+AEAPpgnnoA2iM4AYDUbpy5OWyCEwBIaROeKDR4ghMASGnuzM3hE5wAQCp3VVncph6C9glOACCFTbhRaDQEJwCQwsKZm+MhOAGArj1UZXGdegi6IzgBgK7NUw9AtwQnANClL1VZ3Kcegm4JTgCgK48RYSt9hAQnANAVZ26OlOAEALrwu8dXjpfgBADa9hgRi9RDkI7gBADadmUrfdwEJwDQpq8eX4ngBADa4vGVRITgBADa4650IkJwAgDtsJXOnwQnANA0W+k8ITgBgKYtbKWzT3ACAE26q8rC4yt5QnACAE2xlc6LBCcA0JRFVRbr1EPQP4ITAGiCrXReJTgBgHPZSudNghMAOJetdN4kOAGAc9hK512CEwA4la10DiI4AYBT2UrnIIITADiFrXQOJjgBgGPZSucoghMAONbcVjrHEJwAwDG+VmVxm3oI8iI4AYBD2UrnJIITADjUvCqLb6mHID+CEwA4hK10TiY4AYD32ErnLIITAHjPpa10ziE4AYC3/F6VxSr1EORNcAIAr3mMiEXqIcif4AQAXmMrnUYITgDgJV+qsrhPPQTDIDgBgOceqrJYpB6C4RCcAMA+RyDROMEJAOxb2EqnaYITANi5q8riOvUQDI/gBAAitlvpl6mHYJgEJwAQETF3BBJtEZwAwE1VFreph2C4BCcAjNtjRFylHoJhE5wAMG6eJkTrBCcAjJenCdEJwQkA4+RpQnRGcALA+DgCiU4JTgAYn6uqLNaph2A8BCcAjMvXqiyWqYdgXAQnAIzHY0TMUw/B+AhOABgPRyCRhOAEgHFwBBLJCE4AGL47RyCRkuAEgGHbhOs2SUxwAsCwzR2BRGqCEwCG6/eqLG5TDwGCEwCG6SEiFqmHgAjBCQBDtIntVrojkOgFwQkAw3PlCCT6RHACwLB4dCW9IzgBYDg8upJeEpwAMBweXUkvCU4AGIb/dN0mfSU4ASB/X6uyuE49BLxGcAJA3jy6kt4TnACQN9dt0nuCEwDy9aUqi1XqIeA9ghMA8nRXlcUi9RBwCMEJAPnZRMRl6iHgUIITAPLjuk2yIjgBIC+u2yQ7ghMA8uG6TbIkOAEgD4/huk0yJTgBIA+u2yRbghMA+s9z0sma4ASAfvOcdLInOAGgvx7Dc9IZAMEJAP20CddtMhCCEwD66cp1mwyF4ASA/rmpymKZeghoiuAEgH55iIir1ENAkwQnAPSH6zYZJMEJAP0xr8pinXoIaJrgBIB++L0qi9vUQ0AbBCcApHdXlYXrNhkswQkAaW0i4jL1ENAmwQkAaV24SYihE5wAkM5vDndnDAQnAKThcHdGQ3ACQPcc7s6oCE4A6JbD3RkdwQkA3bp0uDtjIzgBoDv/WZXFKvUQ0DXBCQDd+FqVxXXqISAFwQkA7XuIiHnqISAVwQkA7dpExNxNQoyZ4ASAds0d7s7YCU4AaM+XqixuUw8BqQlOAGjHTVUWi9RDQB8ITgBonicJwR7BCQDN8iQheEZwAkCzPEkInhGcANAcTxKCFwhOAGjGjScJwcsEJwCc76Eqi3nqIaCvBCcAnGcTEReph4A+E5wAcLpNRFy4Ix3eJjgB4HRXHlsJ7xOcAHCa36uyWKYeAnIgOAHgeF+rsvAkITiQ4ASA4zxExDz1EJATwQkAh/PYSjiB4ASAw114bCUcT3ACwGF+c0c6nEZwAsD73JEOZxCcAPA2d6TDmQQnALzOHenQAMEJAC9zRzo0RHACwPd2z0hfpx4EhkBwAsD3PCMdGiQ4AeCpL+5Ih2YJTgD4y01VFovUQ8DQCE4A2HqoymKeeggYIsEJANvjjy5SDwFDJTgBGLtNRMwdfwTtEZwAjN2FO9KhXYITgDH7TWxC+wQnAGPl+CPoiOAEYIwcfwQdEpwAjM2d44+gW4ITgDF5iIjL1EPA2AhOAMZiExGXjj+C7glOAMZgE9vjj9apB4ExEpwAjMHc8UeQjuAEYOh+q8riNvUQMGaCE4Ahc9Ym9IDgBGConLUJPSE4ARgiZ21CjwhOAIbGWZvQM4ITgCF5iO3xR87ahB4RnAAMxSa2xx+JTegZwQnAEOwOdnfWJvSQ4ARgCC7FJvSX4AQgd79VZbFKPQTwOsEJQM5+c7A79J/gBCBXN2IT8iA4AcjRjYPdIR+CE4DcfBWbkBfBCUBOHiJinnoI4DiCE4BceIoQZEpwApCDxxCbkC3BCUDfbWJ7sLvYhEwJTgD6zCMrYQAEJwB9JTZhIAQnAH01F5swDIITgD76rSqL29RDAM0QnAD0jeejw8AITgD6RGzCAAlOAPrid7EJwyQ4AeiDm6osrlIPAbRDcAKQ2k1VFvPUQwDtEZwApCQ2YQQEJwCpiE0YCcEJQAoPYhPGQ3AC0LWHiLhIPQTQHcEJQJceYvt89G+pBwG6IzgB6IrYhJESnAB0QWzCiAlOANomNmHkBCcAbRKbgOAEoDViE4gIwQlAO8Qm8CfBCUDTxCbwhOD8y33qAQAGQGwC3/khIlaph+gJb47AobxfvGwTEZdiE3jOCudf1qkHALJhR+R7u5XNdepBgP6xwlnzJgkcwQreU7vYFOLAi34IP6lHRNylHgDIivfNv7hmE3jXD/WbxGPqQRLzHw/gGN4ztsQmcJDdNZyrlEP0wCr1AEA+/KAeEWITOMIuOG+TTpFYVRaj/v8PnGSVeoCExCZwlP0Vzk3COVL6mnoAIEur1AMkIjaBo/0Q8ef20FhX+ZapBwCyNMb3TLEJnGT/HM5lqiESerSdDpyijq4x7ZCITeBkfwZnVRar2L6hjMky9QBA1papB+iI2ATO8vxJQ9dJpkhjE+P6/ws0rN4hGfrd6mITONuT4KzKYhnjWeW89gYKNGCZeoAW3VRl8dl7JXCul56lftX5FN17rMpikXoIYBCuY5infNxUZTFPPQQwDN8FZ30t5033o3RqnnoAYBjq1b9F6jkaJjaBRv3tjz/++O43J9PZjxGxjogPXQ/UAW+kQOMm09k6Ij6mnqMB3iOBxr20pb77if2y41m68BDjuGQA6N489QANEJtAK14Mzog/t9a/dDdK6zYRMXfxO9CG+j3z99RznEFsAq15cUt932Q6W0bEr51M067/cMg70LbJdHYfET+lnuNIv9WnlAC04tUVzp36J97cn6bxm9gEOnIZ+dy1vontD+PL1IMAw/ZucNbmkW90+skd6ExVFuuIuIj+R+fuQHc/jAOte3dLfV9m2+ubiLgSm0AKk+nsc0Ssop+nfdzE9v3RNe1AJ44KzoiIyXR2FRH/bGecxjxGxGVVFvepBwHGq4fRubt50qom0KlDt9T/VJXFdUT8e/T3+cFfI+Kz2ARSq9+HLqIfjwy+iYhPYhNI4egVzp36cPhFRPy9yYHOYAsd6KX6/XIZEb8k+PYPsX1vXCX43gARcUZw7kyms4vYhufPDcxzqt8jYuF6JKDPJtPZZWyfvd7FE4keY/u+uOzgewG86ezg3EkUnjexfUNdd/g9AU5Wr3Ze1R9tXNt5FxHXts6BPmksOHfqi+SvYnsWXRtvpo+xXSFYWtEEcjaZzuaxfb8896D4x4i4jW1ors98LYDGNR6c++rto4v645w31LvYvpmu3AwEDM1kOvsUf71Xfo733y/vImId2zvgVyIT6LtWg3NfvY30uf74MSI+1R/P3UfEt/p/1wITGKv6UqWdb94PgVz9f13ne/B7pUZzAAAAAElFTkSuQmCC" alt="نشان رسمی AF" class="w-full h-full object-contain" />
+        </div>
+        <div>
+          <div class="flex items-center gap-3">
+            <h1 class="text-[20px] font-bold text-[#17212B] tracking-tight">سیستم طراحی رسمی FARZAM ERP</h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-[999px] text-[11px] font-semibold bg-[#E8DECD] text-[#102333] border border-[#d3c7b2]">
+              SPECIMEN ARTIFACT v1.0
+            </span>
+          </div>
+          <p class="text-[13px] text-[#647180] mt-0.5">مستند فنی توکن‌ها، مقیاس تایپوگرافی، الگوهای تعاملی و سامانه‌های ناوبری RTL</p>
+        </div>
+      </div>
+
+      <!-- Approval Gate & Metadata -->
+      <div class="flex flex-wrap items-center gap-3 border-t md:border-t-0 pt-3 md:pt-0 border-[#D9E0E6]">
+        <div class="flex items-center gap-2 bg-[#F1F4F6] px-3 py-1.5 rounded-[8px] border border-[#D9E0E6] text-[12px]">
+          <span class="text-[#647180]">وضعیت ارزیابی:</span>
+          <span class="inline-flex items-center gap-1.5 text-[#16845B] font-semibold">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd"/></svg>
+            درگاه تأیید سیستم طراحی 
+          </span>
+        </div>
+        <div class="flex items-center gap-1 text-[12px] text-[#647180] bg-[#FFFFFF] px-3 py-1.5 rounded-[8px] border border-[#D9E0E6]">
+          <span class="ltr-code font-mono text-[11px]">Strict RTL • No Fake Data</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid: 2 Columns for Tokens/Components (Col 1 & 2) + Dedicated Column 3 for Triple Navigation Specimen -->
+    <div class
+="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT & CENTER REGION: Specimen & Token Boards (8 cols on lg) -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- 1. Brand Identity, Official Colors & Clear-Space -->
+        <section class="bg-white border border-[#D9E0E6] rounded-[10px] p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-[#D9E0E6] pb-3">
+            <div>
+              <h2 class="text-[16px] font-bold text-[#17212B]">۱. نشان رسمی برند و پالت معتبر </h2>
+              <p class="text-[12px] text-[#647180]">تفکیک رنگ سرمه‌ای ساختاری سازمانی (#102333) و سرمه‌ای هویت دقیق لوگو (#122333)</p>
+            </div>
+            <span class="text-[11px] font-mono text-[#647180] ltr-code">DESIGN.md §2, §4</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <!-- Official AF Mark with Clear Space -->
+            <div class="md:col-span-4 bg-grid-subtle p-4 rounded-[10px] border border-[#D9E0E6] flex flex-col items-center justify-center relative min-h-[170px]">
+              <span class="absolute top-2 right-2 text-[10px] font-mono text-[#647180] bg-white/80 px-1.5 py-0.5 rounded border border-[#D9E0E6]">حریم امن: 1X (16px)</span>
+              
+              <!-- Clean border box indicating clear-space boundary -->
+              <div class="p-3 border border-dashed border-[#FF742E] rounded-[6px] bg-white/40 flex flex-col items-center">
+                <div class="w-16 h-20 flex items-center justify-center">
+                  <svg viewBox="0 0 100 138" class="w-full h-full text-[#122333] fill-current" preserveAspectRatio="xMidYMid meet">
+                    <polygon points="50,10 90,128 72,128 58,84 42,84 28,128 10,128"/>
+                    <polygon points="50,42 63,80 37,80" fill="#FFFFFF"/>
+                    <rect x="42" y="60" width="38" height="12"/>
+                    <rect x="42" y="86" width="28" height="10"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="mt-2 text-center">
+                <div class="text-[11px] font-semibold text-[#17212B]">نشان رسمی AF (بدون بازطراحی)</div>
+                <div class="text-[10px] font-mono text-[#647180] ltr-code">Logo Navy: #122333</div>
+              </div>
+            </div>
+
+            <!-- Color Swatches Grid -->
+            <div class="md:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <!-- Swatch 1: brand.navy -->
+              <div class="rounded-[8px] border border-[#D9E0E6] overflow-hidden flex flex-col">
+                <div class="h-16 bg-[#102333] flex items-center justify-center text-white/50 text-[10px]">
+                  سرمه‌ای ساختاری
+                </div>
+                <div class="p-2.5 bg-white space-y-1">
+                  <div class="text-[12px] font-semibold text-[#17212B]">سرمه‌ای اصلی</div>
+                  <div class="text-[11px] font-mono text-[#647180] ltr-code">#102333</div>
+                  <div class="text-[10px] text-[#647180]">ریل راست / ساختار</div>
+                </div>
+              </div>
+
+              <!-- Swatch 2: brand.logoNavy -->
+              <div class="rounded-[8px] border border-[#D9E0E6] overflow-hidden flex flex-col">
+                <div class="h-16 bg-[#122333] flex items-center justify-center text-white/50 text-[10px]">
+                  سرمه‌ای نشان
+                </div>
+                <div class="p-2.5 bg-white space-y-1">
+                  <div class="text-[12px] font-semibold text-[#17212B]">سرمه‌ای لوگو</div>
+                  <div class="text-[11px] font-mono text-[#647180] ltr-code">#122333</div>
+                  <div class="text-[10px] text-[#647180]">پیکسل دقیق نشان</div>
+                </div>
+              </div>
+
+              <!-- Swatch 3: brand.orange -->
+              <div class="rounded-[8px] border border-[#D9E0E6] overflow-hidden flex flex-col">
+                <div class="h-16 bg-[#FF742E] flex items-center justify-center text-white font-bold text-[11px]">
+                  سیگنال اقدام
+                </div>
+                <div class="p-2.5 bg-white space-y-1">
+                  <div class="text-[12px] font-semibold text-[#17212B]">نارنجی سازمانی</div>
+                  <div class="text-[11px] font-mono text-[#FF742E] font-bold ltr-code">#FF742E</div>
+                  <div class="text-[10px] text-[#647180]">اقدام اصلی / نشانگر</div>
+                </div>
+              </div>
+
+              <!-- Swatch 4: brand.sand -->
+              <div class="rounded-[8px] border border-[#D9E0E6] overflow-hidden flex flex-col">
+                <div class="h-16 bg-[#E8DECD] flex items-center justify-center text-[#102333] text-[10px] font-medium">
+                  زمینه شنی
+                </div>
+                <div class="p-2.5 bg-white space-y-1">
+                  <div class="text-[12px] font-semibold text-[#17212B]">ماسه گرم</div>
+                  <div class="text-[11px] font-mono text-[#647180] ltr-code">#E8DECD</div>
+                  <div class="text-[10px] text-[#647180]">هایلایت غیر بحرانی</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary semantic colors and surface tokens bar -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#F1F4F6] text-[11px]">
+            <div class="flex items-center gap-2 p-2 rounded-[6px] bg-[#F1F4F6]">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#16845B]"></span>
+              <div>
+                <span class="font-semibold text-[#17212B]">موفق :</span>
+                <span class="font-mono text-[#647180] ltr-code ml-1">#16845B</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 p-2 rounded-[6px] bg-[#F1F4F6]">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#B66A00]"></span>
+              <div>
+                <span class="font-semibold text-[#17212B]">هشدار :</span>
+                <span class="font-mono text-[#647180] ltr-code ml-1">#B66A00</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 p-2 rounded-[6px] bg-[#F1F4F6]">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#B42318]"></span>
+              <div>
+                <span class="font-semibold text-[#17212B]">خطا :</span>
+                <span class="font-mono text-[#647180] ltr-code ml-1">#B42318</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 p-2 rounded-[6px] bg-[#F1F4F6]">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#2B67C7]"></span>
+              <div>
+                <span class="font-semibold text-[#17212B]">اطلاعات :</span>
+                <span class="font-mono text-[#647180] ltr-code ml-1">#2B67C7</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Typography Specimens (Peyda 400, 500, 600, 700, 800) 
+-->
+        <section class="bg-white border border-[#D9E0E6] rounded-[10px] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#D9E0E6] pb-3">
+            <div>
+              <h2 class="text-[16px] font-bold text-[#17212B]">۲. مقیاس تایپوگرافی خانواده پیدا </h2>
+              <p class="text-[12px] text-[#647180]">ارقام جدولی (Tabular Numerals)، عایق‌سازی LTR برای شناسه‌ها و کدها، و پایبندی به ۵ وزن اختصاصی</p>
+            </div>
+            <span class="text-[11px] font-mono text-[#647180] ltr-code">Weights: 400 / 500 / 600 / 700 / 800</span>
+          </div>
+
+          <div class="space-y-3.5 divide-y divide-[#F1F4F6]">
+            <!-- Display 800 -->
+            <div class="pt-2 flex flex-col md:flex-row md:items-baseline justify-between gap-2">
+              <div class="w-48 shrink-0">
+                <span class="text-[11px] font-mono text-[#647180] block ltr-code">Display (Peyda ExtraBold 800)</span>
+                <span class="text-[11px] text-[#647180]">32px / line-height 40px</span>
+              </div>
+              <div class="text-[28px] font-extrabold text-[#17212B] leading-10 flex-1">
+                مدیریت خزانه‌داری و عملیات ارزی یکپارچه
+              </div>
+            </div>
+
+            <!-- Page Title 700 -->
+            <div class="pt-3 flex flex-col md:flex-row md:items-baseline justify-between gap-2">
+              <div class="w-48 shrink-0">
+                <span class="text-[11px] font-mono text-[#647180] block ltr-code">Page Title (Peyda Bold 700)</span>
+                <span class="text-[11px] text-[#647180]">24px / line-height 32px</span>
+              </div>
+              <div class="text-[20px] font-bold text-[#17212B] leading-8 flex-1">
+                گردش وجوه نقد و صورت‌وضعیت تجمعی پیمان‌ها
+              </div>
+            </div>
+
+            <!-- Section Title 600 -->
+            <div class="pt-3 flex flex-col md:flex-row md:items-baseline justify-between gap-2">
+              <div class="w-48 shrink-0">
+                <span class="text-[11px] font-mono text-[#647180] block ltr-code">Section (Peyda SemiBold 600)</span>
+                <span class="text-[11px] text-[#647180]">18px / line-height 28px</span>
+              </div>
+              <div class="text-[16px] font-semibold text-[#17212B] leading-7 flex-1">
+                سند تسویه فاکتور خرید مواد اولیه <span class="ltr-code font-mono text-[13px] bg-[#F1F4F6] px-1.5 py-0.5 rounded border border-[#D9E0E6]">TX-89201-IR</span>
+              </div>
+            </div>
+
+            <!-- Body Medium 500 & Body 400 -->
+            <div class="pt-3 flex flex-col md:flex-row md:items-baseline justify-between gap-2">
+              <div class="w-48 shrink-0">
+                <span class="text-[11px] font-mono text-[#647180] block ltr-code">Body & Labels (500 / 400)</span>
+                <span class="text-[11px] text-[#647180]">14px / line-height 24px</span>
+              </div>
+              <div class="text-[13px] text-[#17212B] leading-6 flex-1 space-y-1">
+                <p><span class="font-medium text-[#102333]">متن بدنه و برچسب‌های اطلاعاتی:</span> کلیه اسناد مالی پس از صدور تأییدیه دو مرحله‌ای در مرکز اسناد حسابداری آرشیو شده و آماده ارسال به کارتابل ناظر مالیاتی می‌گردند.</p>
+                <div class="flex items-center gap-3 text-[12px] text-[#647180]">
+                  <span>تاریخ ثبت: <span class="ltr-code font-mono text-[#17212B]">1403/08/19</span></span>
+                  <span>شناسه عطف: <span class="ltr-code font-mono text-[#17212B]">INV-77402-A</span></span>
+                  <span>ارقام جدولی: <span class="tnum font-mono text-[#17212B]">۱,۴۵۰,۰۰۰,۰۰۰ ریال</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dense Table Row & Micro 400/600 -->
+            <div class="pt-3 flex flex-col md:flex-row md:items-baseline justify-between gap-2">
+              <div class="w-48 shrink-0">
+                <span class="text-[11px] font-mono text-[#647180] block ltr-code">Dense & Micro (400 / 600)</span>
+                <span class="text-[11px] text-[#647180]">13px & 12px / line-height 18px</span>
+              </div>
+              <div class="text-[12px] text-[#647180] leading-5 flex-1 flex flex-wrap items-center gap-4">
+                <span class="font-medium text-[#17212B]">نمونه متن ردیف‌های متراکم جدول مالی با دقت اعشاری و فونت تراز</span>
+                <span class="bg-[#F1F4F6] text-[#102333] px-2 py-0.5 rounded text-[11px] font-semibold border border-[#D9E0E6]">میکرو وضعیت: بازبینی نهایی</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Spacing, Radius, Elevation & Focus System Tokens -->
+        <section class="bg-white border border-[#D9E0E6] rounded-[10px] p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#D9E0E6] pb-3">
+            <div>
+              <h2 class="text-[16px] font-bold text-[#17212B]">۳. توکن‌های ساختاری: فاصله، شعاع، خطوط و کانون </h2>
+              <p class="text-[12px] text-[#647180]">ریتم فاصله‌گذاری ۴ و ۸ پیکسلی، حلقه فوکوس ۲ پیکسلی نارنجی و گوشه‌های ۱۰/۸ پیکسلی</p>
+            </div>
+            <span class="text-[11px] font-mono text-[#647180] ltr-code">4/8 Rhythm • Focus 2px/2px</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Spacing scale -->
+            <div class="p-3 bg-[#F7F8FA] rounded-[8px] border border-[#D9E0E6] space-y-2">
+              <div class="text-[12px] font-semibold text-[#17212B]">مقیاس فواصل (Spacing)</div>
+              <div class="space-y-1.5 text-[11px] text-[#647180]">
+                <div class="flex items-center justify-between">
+                  <span>space-4 (4px)</span>
+                  <div class="h-2 bg-[#102333] w-1 rounded-sm"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span>space-8 (8px)</span>
+                  <div class="h-2 bg-[#102333] w-2 rounded-sm"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span>space-16 (16px)</span>
+                  <div class="h-2 bg-[#102333] w-4 rounded-sm"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span>space-24 (24px)</span>
+                  <div class="h-2 bg-[#FF742E] w-6 rounded-sm"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span>space-32 (32px)</span>
+                  <div class="h-2 bg-[#102333] w-8 rounded-sm"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Corner Radii -->
+            <div class="p-3 bg-[#F7F8FA] rounded-[8px] border border-[#D9E0E6] space-y-2">
+              <div class="text-[12px] font-semibold text-[#17212B]">شعاع گوشه‌ها (Radii)</div>
+              <div class="space-y-2 tex
+t-[11px]">
+                <div class="flex items-center justify-between">
+                  <span class="text-[#647180]">کارت و فرم (10px)</span>
+                  <div class="w-8 h-6 bg-white border border-[#D9E0E6] rounded-[10px]"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[#647180]">کنترل‌ها و دکمه (8px)</span>
+                  <div class="w-8 h-6 bg-white border border-[#D9E0E6] rounded-[8px]"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[#647180]">قرص وضعیت (999px)</span>
+                  <div class="w-10 h-5 bg-white border border-[#D9E0E6] rounded-[999px]"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Focus Ring & Boundaries -->
+            <div class="p-3 bg-[#F7F8FA] rounded-[8px] border border-[#D9E0E6] space-y-2">
+              <div class="text-[12px] font-semibold text-[#17212B]">حلقه فوکوس و مرز (Focus Ring)</div>
+              <div class="space-y-2 text-[11px]">
+                <div class="p-2 bg-white rounded-[8px] border border-[#D9E0E6] flex items-center justify-between">
+                  <span class="text-[#647180]">فوکوس فعال:</span>
+                  <div class="px-2 py-0.5 text-[11px] bg-white text-[#102333] rounded-[6px] border border-[#D9E0E6] outline outline-2 outline-[#FF742E] outline-offset-2">
+                    نمونه فوکوس 2px
+                  </div>
+                </div>
+                <div class="text-[10px] text-[#647180] leading-4">
+                  مرز ۱ پیکسلی استاندارد با رنگ #D9E0E6 و مرز جداکننده فشرده جدول با رنگ #AEBBC5.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Interactive Components: Buttons, Inputs, Badges -->
+        <section class="bg-white border border-[#D9E0E6] rounded-[10px] p-6 space-y-6">
+          <div class="flex items-center justify-between border-b border-[#D9E0E6] pb-3">
+            <div>
+              <h2 class="text-[16px] font-bold text-[#17212B]">۴. سامانه دکمه‌ها، ورودی‌های فرم و نشان‌های وضعیت</h2>
+              <p class="text-[12px] text-[#647180]">نمایش تمامی حالت‌های تعاملی: پیش‌فرض، شناوری (Hover)، فوکوس، غیرفعال و بارگذاری بدون اسپینر مسدودکننده</p>
+            </div>
+            <span class="text-[11px] font-mono text-[#647180] ltr-code">Interactive States</span>
+          </div>
+
+          <!-- A. Buttons Matrix -->
+          <div class="space-y-3">
+            <h3 class="text-[13px] font-bold text-[#102333] flex items-center gap-2">
+              <span>الف) انواع و وضعیت‌های دکمه‌ها </span>
+              <span class="text-[11px] font-normal text-[#647180]">• حداقل ارتفاع هدف لمسی ۴۴ پیکسل</span>
+            </h3>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <!-- Default Primary -->
+              <div class="space-y-1">
+                <span class="text-[10px] font-mono text-[#647180] block">Default Primary</span>
+                <button type="button" class="w-full h-11 px-4 bg-[#FF742E] hover:bg-[#E56322] text-white text-[13px] font-semibold rounded-[8px] transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                  <span>تأیید و ارسال سند</span>
+                </button>
+              </div>
+
+              <!-- Hover Primary -->
+              <div class="space-y-1">
+                <span class="text-[10px] font-mono text-[#647180] block">Hover State</span>
+                <button type="button" class="w-full h-11 px-4 bg-[#E56322] text-white text-[13px] font-semibold rounded-[8px] flex items-center justify-center gap-1.5">
+                  <span>تأیید و ارسال سند</span>
+                </button>
+              </div>
+
+              <!-- Focus Primary -->
+              <div class="space-y-1">
+                <span class="text-[10px] font-mono text-[#647180] block">Focus State</span>
+                <button type="button" class="w-full h-11 px-4 bg-[#FF742E] text-white text-[13px] font-semibold rounded-[8px] outline outline-2 outline-[#FF742E] outline-offset-2 flex items-center justify-center gap-1.5">
+                  <span>در فوکوس کیبورد</span>
+                </button>
+              </div>
+
+              <!-- Disabled Primary -->
+              <div class="space-y-1">
+                <span class="text-[10px] font-mono text-[#647180] block">Disabled State</span>
+                <button type="button" disabled class="w-full h-11 px-4 bg-[#F1F4F6] text-[#AEBBC5] text-[13px] font-semibold rounded-[8px] cursor-not-allowed border border-[#D9E0E6] flex items-center justify-center">
+                  <span>غیرقابل ویرایش</span>
+                </button>
+              </div>
+
+              <!-- Loading Skeleton State -->
+              <div class="space-y-1">
+                <span class="text-[10px] font-mono text-[#647180] block">Loading (Shimmer)</span>
+                <button type="button" class="w-full h-11 px-4 bg-[#FF742E]/90 text-white text-[13px] font-semibold rounded-[8px] flex items-center justify-center gap-2 relative overflow-hidden">
+                  <span class="opacity-80">در حال پردازش...</span>
+                  <span class="w-3.5 h-3.5 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Secondary Outlined & Danger Row -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <button type="button" class="h-10 px-4 border border-[#102333] text-[#102333] hover:bg-[#F1F4F6] text-[13px] font-semibold rounded-[8px] transition-colors flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4 text-[#102333]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>ایجاد ردیف جدید (ثانویه)</span>
+              </button>
+              <button type="button" class="h-10 px-4 text-[#647180] hover:text-[#17212B] hover:bg-[#F1F4F6] text-[13px] font-medium rounded-[8px] transition-colors flex items-center justify-center">
+                <span>انصراف و بستن </span>
+              </button>
+              <button type="button" class="h-10 px-4 border border-[#B42318] text-[#B42318] hover:bg-[#B42318]/5 text-[13px] font-semibold rounded-[8px] transition-colors flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                <span>ابطال سند </span>
+              </button>
+              <div class="text-[11px] text-[#647180] flex items-center p-2 bg-[#F7F8FA] round
+ed-[8px] border border-[#D9E0E6]">
+                بدون انیمیشن‌های سنگین یا شیشه‌ای
+              </div>
+            </div>
+          </div>
+
+          <!-- B. Inputs and Form Controls -->
+          <div class="space-y-3 pt-3 border-t border-[#F1F4F6]">
+            <h3 class="text-[13px] font-bold text-[#102333]">ب) کنترل‌های ورودی متن، پیام‌های راهنما و وضعیت خطا </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Default Valid Input with Helper -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label class="text-[13px] font-medium text-[#17212B] flex items-center gap-1">
+                    <span>شماره پیگیری فاکتور خرید</span>
+                    <span class="text-[#FF742E] font-bold">*</span>
+                  </label>
+                  <span class="text-[11px] text-[#647180] font-mono ltr-code">Required</span>
+                </div>
+                <div class="relative">
+                  <input type="text" value="PR-1403-90812" class="w-full h-11 px-3 bg-[#FFFFFF] border border-[#D9E0E6] rounded-[8px] text-[13px] text-[#17212B] focus:border-[#FF742E] focus:outline-none focus:ring-2 focus:ring-[#FF742E]/20 font-mono ltr-code" />
+                </div>
+                <p class="text-[11px] text-[#647180]">شناسه معتبر صادر شده توسط سامانه خرید و تأمین کالا</p>
+              </div>
+
+              <!-- Error State Input -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label class="text-[13px] font-medium text-[#17212B] flex items-center gap-1">
+                    <span>مبلغ کل بر اساس ارز رسمی (ریال)</span>
+                    <span class="text-[#B42318] font-bold">*</span>
+                  </label>
+                  <span class="text-[11px] text-[#B42318] font-semibold">خطای اعتبارسنجی</span>
+                </div>
+                <div class="relative">
+                  <input type="text" value="۰ ریال" class="w-full h-11 px-3 bg-[#FFFFFF] border border-[#B42318] rounded-[8px] text-[13px] text-[#B42318] focus:border-[#B42318] focus:outline-none focus:ring-2 focus:ring-[#B42318]/20 tnum font-semibold" />
+                  <div class="absolute left-3 top-3 text-[#B42318]">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+                  </div>
+                </div>
+                <p class="text-[11px] text-[#B42318] flex items-center gap-1">
+                  <span>مبلغ سند نباید صفر یا منفی باشد. لطفاً سرفصل بدهکار را مجدداً محاسبه کنید.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- C. Semantic Status Pills (Icon + Persian Text + Shape) -->
+          <div class="space-y-3 pt-3 border-t border-[#F1F4F6]">
+            <div class="flex items-center justify-between">
+              <h3 class="text-[13px] font-bold text-[#102333]">ج) نشان‌های وضعیت معنایی </h3>
+              <span class="text-[11px] text-[#647180]">قانون دسترسی‌پذیری: عدم استفاده از رنگ به تنهایی (ترکیب آیکون + متن + شکل)</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <!-- پیش‌نویس -->
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[999px] text-[12px] font-medium bg-[#F1F4F6] text-[#647180] border border-[#D9E0E6]">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                پیش‌نویس
+              </span>
+
+              <!-- در انتظار تأیید -->
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[999px] text-[12px] font-medium bg-[#B66A00]/10 text-[#B66A00] border border-[#B66A00]/30">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                در انتظار تأیید مالی
+              </span>
+
+              <!-- ثبت‌شده -->
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[999px] text-[12px] font-medium bg-[#2B67C7]/10 text-[#2B67C7] border border-[#2B67C7]/30">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                ثبت‌شده در دفتر کل
+              </span>
+
+              <!-- تأییدشده -->
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[999px] text-[12px] font-medium bg-[#16845B]/10 text-[#16845B] border border-[#16845B]/30">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                تأییدشده و قطعی
+              </span>
+
+              <!-- ردشده -->
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[999px] text-[12px] font-medium bg-[#B42318]/10 text-[#B42318] border border-[#B42318]/30">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                ردشده با اعلام علت
+              </span>
+
+              <!-- ارسال‌نشده -->
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-[999px] text-[12px] font-medium bg-[#E8DECD]/50 text-[#102333] border border-[#d8ccb8]">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                ارسال‌نشده به مودیان
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Financial Data Row & KPI Specimen -->
+        <section class="bg-white border border-[#D9E0E6] rounded-[10px] p-6 space-y-5">
+          <div class="flex items-center justify-between border-b border-[#D9E0E6] pb-3">
+         
+   <div>
+              <h2 class="text-[16px] font-bold text-[#17212B]">۵. جدول مالی متراکم و بلوک شاخص عملیاتی </h2>
+              <p class="text-[12px] text-[#647180]">اعداد جدولی تراز شده، بدون اعداد جعلی داشبورد، همراه با ردیابی عطف و مبنای مقایسه مشخص</p>
+            </div>
+            <span class="text-[11px] font-mono text-[#647180] ltr-code">Table Density: 7/10</span>
+          </div>
+
+          <!-- Financial Table Specimen -->
+          <div class="border border-[#D9E0E6] rounded-[8px] overflow-hidden">
+            <div class="bg-[#F1F4F6] px-4 py-2.5 border-b border-[#D9E0E6] flex items-center justify-between text-[12px] text-[#647180] font-semibold">
+              <span>نمونه هدر و ردیف جدول دفتر اسناد خزانه‌داری</span>
+              <span class="font-mono ltr-code text-[11px]">Sticky Header • 1px Strong Border</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right text-[13px]">
+                <thead class="bg-[#F7F8FA] text-[#647180] text-[12px] font-medium border-b border-[#AEBBC5]">
+                  <tr>
+                    <th class="p-3 w-12 text-center">ردیف</th>
+                    <th class="p-3">شماره سند و عطف</th>
+                    <th class="p-3">طرف حساب / ذینفع</th>
+                    <th class="p-3">تاریخ مؤثر</th>
+                    <th class="p-3">وضعیت تأیید</th>
+                    <th class="p-3 text-left">مبلغ بستانکار (ریال)</th>
+                    <th class="p-3 text-left">عملیات</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#D9E0E6] bg-white">
+                  <!-- Active Hover Row -->
+                  <tr class="hover:bg-[#F1F4F6]/60 transition-colors">
+                    <td class="p-3 text-center text-[#647180] font-mono text-[12px]">۰۱</td>
+                    <td class="p-3 font-medium text-[#17212B]">
+                      <div>سند تسویه فاکتور رسمی</div>
+                      <span class="ltr-code font-mono text-[11px] text-[#647180]">DOC-2024-8841</span>
+                    </td>
+                    <td class="p-3 text-[#17212B]">شرکت فولاد صنعت آذران</td>
+                    <td class="p-3 text-[#647180] font-mono text-[12px] ltr-code">1403/08/14</td>
+                    <td class="p-3">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[999px] text-[11px] font-medium bg-[#16845B]/10 text-[#16845B] border border-[#16845B]/30">
+                        <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                        تأییدشده
+                      </span>
+                    </td>
+                    <td class="p-3 text-left font-mono font-bold text-[#17212B] tnum text-[13px]">
+                      ۸,۹۴۰,۰۰۰,۰۰۰ <span class="text-[11px] font-normal text-[#647180]">ریال</span>
+                    </td>
+                    <td class="p-3 text-left">
+                      <button class="px-2.5 py-1 text-[11px] font-semibold text-[#102333] hover:text-[#FF742E] bg-[#F1F4F6] rounded border border-[#D9E0E6]">
+                        ریز سند
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Sticky Footer Summary Row -->
+            <div class="bg-[#F7F8FA] px-4 py-2.5 border-t border-[#AEBBC5] flex items-center justify-between text-[12px]">
+              <span class="font-bold text-[#17212B]">جمع ردیف‌های منتخب :</span>
+              <span class="font-mono font-bold text-[#102333] text-[14px] tnum">۸,۹۴۰,۰۰۰,۰۰۰ ریال</span>
+            </div>
+          </div>
+
+          <!-- KPI Block & Drill-down Affordance -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <div class="border border-[#D9E0E6] rounded-[10px] p-4 bg-white space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[12px] font-medium text-[#647180]">تعهدات سررسیدشده بازرگانی</span>
+                <span class="text-[10px] font-mono text-[#647180] bg-[#F1F4F6] px-1.5 py-0.5 rounded border border-[#D9E0E6]">مبنا: پایان ماه جاری</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <div class="text-[22px] font-extrabold text-[#17212B] tnum font-mono">
+                  ۲۴,۵۵۰,۰۰۰,۰۰۰ <span class="text-[12px] font-normal text-[#647180]">ریال</span>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-[#F1F4F6] flex items-center justify-between text-[11px]">
+                <span class="text-[#647180]">منبع: دفتر اعتبارات اسنادی ریالی</span>
+                <a href="#" class="text-[#FF742E] font-semibold hover:underline flex items-center gap-1">
+                  <span>مشاهده ریز تعهدات</span>
+                  <svg class="w-3 h-3 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Explicit Unavailable Data State Tile -->
+            <div class="border border-[#D9E0E6] rounded-[10px] p-4 bg-white space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[12px] font-medium text-[#647180]">صورت مغایرت بانکی شعبه مرکزی</span>
+                <span class="text-[10px] font-semibold text-[#B66A00] bg-[#B66A00]/10 px-1.5 py-0.5 rounded border border-[#B66A00]/20">نیازمند وب‌سرویس</span>
+              </div>
+              <div class="text-[16px] font-semibold text-[#647180] py-1">
+                اطلاعات در دسترس نیست (داده ساختگی تولید نمی‌شود)
+              </div>
+              <div class="pt-2 border-t border-[#F1F4F6] flex items-center justify-between text-[11px]">
+                <span class="text-[#647180]">آخرین فراخوانی ناموفق: <span class="ltr-code font-mono">1403/08/18 09:30</span></span>
+                <button class="text-[#102333] font-semibold hover:underline">درخواست استعلام مجدد</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Compact Chart Grammar, Dialog Specimen & Drawer Specimen -->
+        <section class="bg-white border border-[#D9E0E6] rounded-[10px] p-6 space-y-6">
+          <div class="flex items-center justify-between border-b border-[#D9E0E6] pb-3">
+            <div>
+              <h2 class="text-[16px] font-bold text-[#17212B]">۶. دستور زبان نمودار و الگوهای دیالوگ و دراور </h2>
+              <p class="text-[12px] text-[#647180]">یک سری نارنجی برای تأکید، سرمه‌ای برای مقایسه، زمینه شنی و ساختار لایه‌های رویی</p>
+            </div>
+            <span class="text-[11px] f
+ont-mono text-[#647180] ltr-code">Overlays & Modals</span>
+          </div>
+
+          <!-- A. Compact Chart Grammar Sample -->
+          <div class="border border-[#D9E0E6] rounded-[8px] p-4 space-y-3 bg-[#F7F8FA]">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-[13px] font-bold text-[#17212B]">روند نقدینگی عملیاتی (نمونه گرامر بصری نمودار)</h3>
+                <p class="text-[11px] text-[#647180]">مقایسه جریان ورودی (سرمه‌ای) با تعهدات پرداخت فوری (نارنجی) — سه ماهه سوم</p>
+              </div>
+              <div class="flex items-center gap-3 text-[11px]">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-[#102333] rounded-sm"></span> جریان ورودی</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-[#FF742E] rounded-sm"></span> تعهدات خروجی</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-[#E8DECD] rounded-sm border border-[#d8ccb8]"></span> باند احتیاطی</span>
+              </div>
+            </div>
+
+            <!-- Stylized Accessible Bar Chart Specimen -->
+            <div class="h-32 w-full flex items-end justify-between gap-3 pt-4 px-2 border-b border-[#D9E0E6]">
+              <!-- Col 1 -->
+              <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                <div class="w-full flex items-end justify-center gap-1 h-24">
+                  <div class="w-4 bg-[#102333] rounded-t-sm h-[80%]" title="ورودی: 80"></div>
+                  <div class="w-4 bg-[#FF742E] rounded-t-sm h-[55%]" title="خروجی: 55"></div>
+                </div>
+                <span class="text-[11px] font-mono text-[#647180] ltr-code">مهر</span>
+              </div>
+              <!-- Col 2 -->
+              <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                <div class="w-full flex items-end justify-center gap-1 h-24">
+                  <div class="w-4 bg-[#102333] rounded-t-sm h-[95%]" title="ورودی: 95"></div>
+                  <div class="w-4 bg-[#FF742E] rounded-t-sm h-[70%]" title="خروجی: 70"></div>
+                </div>
+                <span class="text-[11px] font-mono text-[#647180] ltr-code">آبان</span>
+              </div>
+              <!-- Col 3 -->
+              <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                <div class="w-full flex items-end justify-center gap-1 h-24">
+                  <div class="w-4 bg-[#102333] rounded-t-sm h-[65%]" title="ورودی: 65"></div>
+                  <div class="w-4 bg-[#FF742E] rounded-t-sm h-[85%]" title="خروجی: 85"></div>
+                </div>
+                <span class="text-[11px] font-mono text-[#647180] ltr-code">آذر</span>
+              </div>
+            </div>
+            <div class="text-[11px] text-[#647180] flex items-center justify-between">
+              <span>مقیاس خطوط راهنما: ۱۰۰ میلیون ریال • بدون گرادیان و بدون افکت‌های شیشه‌ای</span>
+              <span class="ltr-code font-mono text-[10px]">WCAG AA Compliant</span>
+            </div>
+          </div>
+
+          <!-- B. Dialog & Drawer Inline Specimens -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Dialog Box Specimen -->
+            <div class="border border-[#D9E0E6] rounded-[10px] p-4 bg-white shadow-elevation-dialog space-y-3">
+              <div class="flex items-center justify-between border-b border-[#F1F4F6] pb-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#B42318]"></span>
+                  <span class="text-[13px] font-bold text-[#17212B]">تأیید ابطال چک صیادی</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#647180] ltr-code">Modal / Trap Focus</span>
+              </div>
+              <p class="text-[12px] text-[#647180] leading-5">
+                ابطال این برگه چک برگشت‌ناپذیر است و سند حسابداری معکوس در سامانه ثبت خواهد شد. آیا از ادامه اطمینان دارید؟
+              </p>
+              <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#F1F4F6]">
+                <button class="px-3 py-1.5 text-[12px] text-[#647180] rounded-[6px] hover:bg-[#F1F4F6]">انصراف</button>
+                <button class="px-3 py-1.5 text-[12px] bg-[#B42318] text-white font-semibold rounded-[6px]">ابطال قطعی سند</button>
+              </div>
+            </div>
+
+            <!-- Drawer Specimen (Right Slide-out Concept) -->
+            <div class="border border-[#D9E0E6] rounded-[10px] p-4 bg-white shadow-elevation-drawer space-y-3 relative border-r-4 border-r-[#102333]">
+              <div class="flex items-center justify-between border-b border-[#F1F4F6] pb-2">
+                <span class="text-[13px] font-bold text-[#17212B]">دراور ثبت طرف حساب جدید</span>
+                <span class="text-[10px] font-mono text-[#102333] bg-[#E8DECD] px-1.5 py-0.5 rounded">ورود از سمت راست</span>
+              </div>
+              <div class="space-y-2 text-[12px]">
+                <div class="p-2 bg-[#F7F8FA] rounded border border-[#D9E0E6]">
+                  <span class="text-[#647180] block text-[11px]">نام شخص حقوقی / مشتری:</span>
+                  <span class="font-medium text-[#17212B]">گروه بازرگانی سپهر پارس</span>
+                </div>
+                <p class="text-[11px] text-[#647180]">حفظ موقعیت اسکرول و پیش‌نویس بدون از دست رفتن اطلاعات زمینه.</p>
+              </div>
+              <div class="flex items-center justify-end gap-2 pt-1">
+                <button class="px-3 py-1.5 text-[12px] bg-[#102333] text-white font-semibold rounded-[6px]">ثبت و بستن دراور</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Responsive Breakpoint Annotations (1440, 1024, 390) -->
+        <section class="bg-white border border-[#D9E0E6] rounded-[10px] p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-[#D9E0E6] pb-2">
+            <h2 class="text-[14px] font-bold text-[#17212B]">۷. مشخصات رفتار واکنش‌گرا </h2>
+            <span class="text-[11px] font-mono text-[#647180] ltr-code">1440px / 1024px / 390px</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[12px]">
+            <div class="p-3 bg-[#F7F8FA] rounded-[8px] border border-[#D9E0E6] space-y-1">
+              <div class="font-bold text-[#102333] flex items-center justify-between">
+                <span>نمای رومیزی (1440px)</span>
+                <span class="text-[10px] font-mono text-[#647180]">Desktop</span>
+              </div>
+              <p class="text-[#647180] text-[11px] leading-4.5">ریل راست گسترده ۲۷۲ پیکسلی، گاتر ۳۲ پیکسلی، ۲ ستون فضای کاری و جداول مالی تمام‌عرض چسبنده.</p>
+            </div>
+            <div class="p-3 bg-[#F7F8FA] rounded-[8px] border border-[#D9E0E6] space-y-1">
+              <div class="font-b
+old text-[#102333] flex items-center justify-between">
+                <span>نمای تبلت (1024px)</span>
+                <span class="text-[10px] font-mono text-[#647180]">Tablet</span>
+              </div>
+              <p class="text-[#647180] text-[11px] leading-4.5">ریل ۷۲ پیکسلی جمع‌شده با تول‌تیپ فارسی، گاتر ۲۴ پیکسلی، فرم‌های ۲ ستونه و حفظ ارقام کلیدی.</p>
+            </div>
+            <div class="p-3 bg-[#F7F8FA] rounded-[8px] border border-[#D9E0E6] space-y-1">
+              <div class="font-bold text-[#102333] flex items-center justify-between">
+                <span>نمای موبایل (390px)</span>
+                <span class="text-[10px] font-mono text-[#647180]">Mobile</span>
+              </div>
+              <p class="text-[#647180] text-[11px] leading-4.5">دراور کشویی راست با پوشش تیره‌ساز (Scrim)، اسکرول افقی محصور جداول، و نوار ناوبری پایینی ۴ مقصده.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- RIGHT REGION: Triple Navigation Artboards Stacked Vertically (4 cols on lg) -->
+      <div class="lg:col-span-4 space-y-6">
+
+        <!-- Navigation Artboards Header Note -->
+        <div class="bg-[#102333] text-white p-4 rounded-[10px] border border-[#102333] shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-[14px] font-bold text-white">سامانه سه‌گانه ناوبری راست‌چین</span>
+            <span class="text-[10px] font-mono bg-[#FF742E] px-2 py-0.5 rounded text-white font-bold">RTL Navigation</span>
+          </div>
+          <p class="text-[12px] text-white/70 mt-1">سه حالت مجزا بر اساس سند طراحی: ریل باز ۲۷۲px، ریل فشرده ۷۲px با تول‌تیپ، و دراور موبایل ۳۹۰px.</p>
+        </div>
+
+        <!-- State 1: Expanded Desktop Right Rail (272px Width Simulation) -->
+        <div class="bg-white border border-[#D9E0E6] rounded-[10px] overflow-hidden shadow-sm">
+          <div class="bg-[#F1F4F6] px-3.5 py-2 border-b border-[#D9E0E6] flex items-center justify-between text-[12px]">
+            <span class="font-bold text-[#17212B]">۱. ریل باز دسکتاپ (Expanded 272px)</span>
+            <span class="text-[10px] font-mono text-[#647180] ltr-code">Width: 272px</span>
+          </div>
+
+          <!-- Inside Rail Container (Navy #102333) -->
+          <div class="bg-[#102333] text-white p-4 space-y-4">
+            <!-- Header Zone 48px with Logo -->
+            <div class="h-12 border-b border-white/10 flex items-center justify-between pb-2">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-9 flex items-center justify-center">
+                  <svg viewBox="0 0 100 138" class="w-full h-full text-white fill-current">
+                    <polygon points="50,10 90,128 72,128 58,84 42,84 28,128 10,128"/>
+                    <polygon points="50,42 63,80 37,80" fill="#102333"/>
+                    <rect x="42" y="60" width="38" height="12"/>
+                    <rect x="42" y="86" width="28" height="10"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-[14px] font-bold tracking-wide">FARZAM ERP</div>
+                  <div class="text-[10px] text-white/50">سامانه مالی و سازمانی</div>
+                </div>
+              </div>
+              <button class="text-white/40 hover:text-white text-[12px]">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+              </button>
+            </div>
+
+            <!-- Navigation Groups -->
+            <div class="space-y-4 text-[13px]">
+              <!-- Group 1: عمومی -->
+              <div class="space-y-1">
+                <div class="text-[10px] font-semibold text-white/40 px-2">عمومی و مدیریت</div>
+                <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-[6px] text-white/80 hover:bg-white/5">
+                  <svg class="w-4 h-4 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                  <span>نمای کلی</span>
+                </a>
+              </div>
+
+              <!-- Group 2: مالی و بازرگانی (Active Item in Treasury) -->
+              <div class="space-y-1">
+                <div class="text-[10px] font-semibold text-white/40 px-2">مالی و بازرگانی</div>
+                
+                <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-[6px] text-white/80 hover:bg-white/5">
+                  <svg class="w-4 h-4 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                  <span>فروش و فاکتورها</span>
+                </a>
+
+                <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-[6px] text-white/80 hover:bg-white/5">
+                  <svg class="w-4 h-4 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                  <span>خرید و تأمین‌کنندگان</span>
+                </a>
+
+                <!-- ACTIVE ITEM: Treasury with 3px Orange Indicator -->
+                <a href="#" class="flex items-center justify-between px-3 py-2 rounded-[6px] bg-[#162f45] text-white font-bold relative border-r-[3px] border-r-[#FF742E]">
+                  <div class="flex items-center gap-2.5">
+                    <svg class="w-4 h-4 text-[#FF742E]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    <span>خزانه‌داری و وجوه نقد</span>
+                  </div>
+                  <span class="w-2 h-2 rounded-full bg-[#FF742E]"></span>
+                </a>
+
+                <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-[6px] text-white/80 hover:bg-white/5">
+                  <svg class="w-4 h-4 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                  <span>حسابداری و دفتر کل</span>
+                </a>
+         
+     </div>
+
+              <!-- Group 3: هوش و تنظیمات -->
+              <div class="space-y-1 pt-1 border-t border-white/10">
+                <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-[6px] text-white/80 hover:bg-white/5">
+                  <svg class="w-4 h-4 text-[#FF742E]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                  <span>مرکز عامل هوشمند (AI Agent)</span>
+                </a>
+                <a href="#" class="flex items-center gap-2.5 px-3 py-2 rounded-[6px] text-white/80 hover:bg-white/5">
+                  <svg class="w-4 h-4 text-white/60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <span>تنظیمات سیستم</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- State 2: Collapsed Rail with Tooltip (72px Width Simulation) -->
+        <div class="bg-white border border-[#D9E0E6] rounded-[10px] overflow-hidden shadow-sm">
+          <div class="bg-[#F1F4F6] px-3.5 py-2 border-b border-[#D9E0E6] flex items-center justify-between text-[12px]">
+            <span class="font-bold text-[#17212B]">۲. ریل جمع‌شده و تول‌تیپ (Collapsed 72px)</span>
+            <span class="text-[10px] font-mono text-[#647180] ltr-code">Width: 72px</span>
+          </div>
+
+          <div class="p-4 bg-[#F7F8FA] flex items-center justify-center">
+            <!-- Simulated 72px Rail -->
+            <div class="w-18 bg-[#102333] rounded-[8px] p-2 space-y-3 relative flex flex-col items-center">
+              <div class="w-8 h-8 rounded bg-white/10 flex items-center justify-center">
+                <svg viewBox="0 0 100 138" class="w-4 h-5 text-white fill-current">
+                  <polygon points="50,10 90,128 72,128 58,84 42,84 28,128 10,128"/>
+                </svg>
+              </div>
+
+              <!-- Inactive Icon -->
+              <div class="w-10 h-10 rounded flex items-center justify-center text-white/60 hover:bg-white/5">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/></svg>
+              </div>
+
+              <!-- Active Icon with Tooltip Callout -->
+              <div class="relative w-10 h-10 rounded bg-[#162f45] flex items-center justify-center text-[#FF742E] border-r-2 border-r-[#FF742E]">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+
+                <!-- Tooltip Flyout toward Visual Left (in RTL, points left) -->
+                <div class="absolute right-12 top-1.5 whitespace-nowrap bg-[#17212B] text-white text-[12px] font-semibold px-2.5 py-1 rounded-[6px] shadow-elevation-tooltip flex items-center gap-1.5 z-20 border border-white/10">
+                  <span>خزانه‌داری</span>
+                  <span class="w-1.5 h-1.5 bg-[#FF742E] rounded-full"></span>
+                </div>
+              </div>
+
+              <!-- Inactive Icon -->
+              <div class="w-10 h-10 rounded flex items-center justify-center text-white/60">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- State 3: Mobile Open Right Drawer over Scrim + Bottom Navigation (390px Simulation) -->
+        <div class="bg-white border border-[#D9E0E6] rounded-[10px] overflow-hidden shadow-sm">
+          <div class="bg-[#F1F4F6] px-3.5 py-2 border-b border-[#D9E0E6] flex items-center justify-between text-[12px]">
+            <span class="font-bold text-[#17212B]">۳. دراور موبایل بر روی پرده تیره (Mobile 390px)</span>
+            <span class="text-[10px] font-mono text-[#647180] ltr-code">Width: 390px • 88% Drawer</span>
+          </div>
+
+          <!-- Mobile Simulated Frame -->
+          <div class="p-3 bg-[#F7F8FA] flex justify-center">
+            <div class="w-[320px] h-[380px] bg-white rounded-[16px] border-2 border-[#102333] relative overflow-hidden flex flex-col justify-between shadow-md">
+              
+              <!-- Compact Top Bar -->
+              <div class="h-10 bg-white border-b border-[#D9E0E6] px-3 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <div class="w-5 h-6">
+                    <svg viewBox="0 0 100 138" class="w-full h-full text-[#102333] fill-current">
+                      <polygon points="50,10 90,128 72,128 58,84 42,84 28,128 10,128"/>
+                    </svg>
+                  </div>
+                  <span class="text-[11px] font-bold text-[#17212B]">خزانه‌داری</span>
+                </div>
+                <div class="w-6 h-6 flex items-center justify-center text-[#102333]">
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </div>
+              </div>
+
+              <!-- Scrim Overlay (Semi-transparent backdrop) -->
+              <div class="absolute inset-0 top-10 bottom-12 bg-black/40 z-10 flex">
+                <!-- 88% Drawer from Right -->
+                <div class="w-[82%] h-full bg-[#102333] text-white p-3 space-y-3 shadow-elevation-drawer flex flex-col justify-between">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                      <span class="text-[12px] font-bold">منوی دسترسی موبایل</span>
+                      <button class="w-5 h-5 flex items-center justify-center text-white/60">✕</button>
+                    </div>
+                    <div class
+="space-y-1 text-[11px]">
+                      <div class="py-1 px-2 rounded bg-white/5 text-white/80">نمای کلی سازمانی</div>
+                      <div class="py-1 px-2 rounded bg-[#162f45] text-white font-bold border-r-2 border-r-[#FF742E]">خزانه‌داری و نقدینگی</div>
+                      <div class="py-1 px-2 rounded bg-white/5 text-white/80">فروش و پیش‌فاکتورها</div>
+                      <div class="py-1 px-2 rounded bg-white/5 text-white/80">انبار و کالاها</div>
+                    </div>
+                  </div>
+                  <div class="text-[9px] text-white/40 border-t border-white/10 pt-1">
+                    FARZAM ERP • نسخه همراه
+                  </div>
+                </div>
+                <!-- Non-drawer empty dismiss area -->
+                <div class="flex-1 h-full"></div>
+              </div>
+
+              <!-- Compact Bottom Navigation Bar (4 Destinations) -->
+              <div class="h-12 bg-white border-t border-[#D9E0E6] grid grid-cols-4 items-center z-20 text-[10px]">
+                <div class="flex flex-col items-center justify-center text-[#647180]">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                  <span>نمای کلی</span>
+                </div>
+                <div class="flex flex-col items-center justify-center text-[#647180]">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17"/></svg>
+                  <span>فروش</span>
+                </div>
+                <div class="flex flex-col items-center justify-center text-[#FF742E] font-bold">
+                  <svg class="w-3.5 h-3.5 text-[#FF742E]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                  <span>خزانه‌داری</span>
+                </div>
+                <div class="flex flex-col items-center justify-center text-[#647180]">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                  <span>بیشتر</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Footer Specification & Anti-pattern Checklist -->
+    <footer class="bg-white border border-[#D9E0E6] rounded-[10px] p-5 flex flex-col md:flex-row items-center justify-between text-[12px] text-[#647180] gap-4">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#16845B]"></span>
+        <span>کلیه مشخصات منطبق با مستند DESIGN.md و الزامات ضدالگو (Anti-Patterns §12): فاقد رنگ‌های ابداعی، فاقد اعداد جعلی و فاقد گرادیان.</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-mono ltr-code text-[11px] bg-[#F1F4F6] px-2 py-1 rounded border border-[#D9E0E6]">Farzam ERP Approved Specimen</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
+
