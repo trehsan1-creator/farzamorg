@@ -172,9 +172,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   return (
     <div className="flex flex-col gap-5 sm:gap-6">
       {/* 1. Executive Control Strip */}
-      <section className="rounded-xl border border-[var(--border-default)] bg-[var(--surface-base)] p-5 shadow-[var(--shadow-xs)] flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2">
+      <section className="dashboard-control-strip rounded-xl border border-[var(--border-default)] bg-[var(--surface-base)] p-4 sm:p-5 shadow-[var(--shadow-xs)] flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div className="dashboard-control-copy flex flex-col gap-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge tone="accent" dot>
               مرکز کنترل و پایش مدیران ارشد
             </Badge>
@@ -182,7 +182,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               داده‌های برخط سازمانی
             </Badge>
           </div>
-          <h1 className="text-xl font-bold text-[var(--text-strong)] tracking-tight mt-1">
+          <h1 className="text-lg sm:text-xl font-bold text-[var(--text-strong)] tracking-tight mt-1 leading-snug">
             داشبورد جامع نظارت مالی و عملیاتی
           </h1>
           <p className="text-xs text-[var(--text-muted)]">
@@ -191,7 +191,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="dashboard-control-actions flex flex-wrap items-center gap-2.5 min-w-0">
           <JalaliDatePicker
             label="تاریخ مبنای گزارش"
             value={selectedDate}
@@ -238,7 +238,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       </section>
 
       {/* 2. Strategic KPI Cards (100% Derived from Dataset) */}
-      <section aria-label="شاخص‌های کلیدی مالی" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5">
+      <section aria-label="شاخص‌های کلیدی مالی" className="dashboard-kpi-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4 sm:gap-5">
         <KpiCard
           loading={loading || !metrics}
           title="موجودی بانک‌های فعال (نقد)"
