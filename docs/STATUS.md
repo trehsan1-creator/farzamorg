@@ -1,5 +1,14 @@
 # Project checkpoint
 
+## Checkpoint — 2026-12-02 — Shared Agent proposal contract
+
+- Version: `1.0.6`; backup tag: `backup-v1.0.5-before-agent-contract`.
+- Extracted `src/data/agentContract.ts` for typed proposal status/kind/effects, deterministic idempotency keys and preview validation; Agent Center now consumes it.
+- Boundary: server-side validation and approval remain required before any financial write.
+- Verification: `npm run build` passed.
+- Next action: add the bounded server contract/health route and synthetic round-trip tests.
+
+
 ## Checkpoint — 2026-12-02 — Agent Center synthetic proposal workflow
 
 - Version: `1.0.5`; backup tag: `backup-v1.0.4-before-agent-center`.
