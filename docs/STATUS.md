@@ -1,4 +1,14 @@
 # Project checkpoint
+
+## Checkpoint — 2026-12-02 — Supabase browser foundation
+
+- Version: `1.0.1`; backup tag: `backup-v1.0.0-before-supabase-integration`.
+- Added `src/lib/supabase.ts` with a browser-safe publishable-key client and read-only foundation health probe.
+- `src/data/api.ts` now records Supabase connectivity and row counts on each dataset snapshot without exposing secrets.
+- The UI remains on synthetic fixtures when operational tables are empty; no fabricated live financial data is shown.
+- Verification: `npm run build` passed.
+- Current limitation: the `farzamorg` database has foundation tables but zero operational rows; invoices/customers still require the next typed data adapters and seed/import approval.
+- Next action: add typed read adapters for parties and sales documents, then replace the relevant mock selectors behind feature-gated fallback.
 Phase: 1 — official design system and visual showcase in Stitch only. Status: PASS for asset inspection, design-token registration, showcase generation and final HTML verification.
 Inputs: master context v2, design brief, `assets/brand/LOGO AF.png`, `assets/brand/palette color.png`, and Peyda weights 400–800.
 Stitch project: `projects/3533924315719810829` (new private project). Design system: `assets/27bac6f1cafb4c2b8cf05087a7f990b0`.
