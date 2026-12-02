@@ -57,3 +57,9 @@ This document records every architectural, data, accessibility, Persian/bidi, pe
 - **Fiscal Year**: Defaults to **1404** (`1404/01/01` – `1404/12/29`, non-leap year) with current reporting date `1404/09/18` matching the original file.
 - **Self-Hosted Fonts**: Because `Peyda` is a licensed commercial typeface, WOFF2 binaries are not bundled in the repository; `public/fonts/README.md` documents the exact drop-in paths, and the CSS stack gracefully falls back to `Vazirmatn` / `IRANSansX` / `Tahoma` / system sans-serif.
 - **Routing**: Hash-based routing (`#/dashboard`, `#/invoices`, `#/style-guide`, etc.) was chosen so the built app works cleanly on static hosts (GitHub Pages, Vercel, or subpath deployments) with zero server rewrite rules, while remaining trivial to swap to React Router v7 if desired.
+## 1.0.1 — Supabase foundation connection
+
+- Added a browser-safe Supabase client using `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+- Added a read-only foundation health probe for companies, fiscal years, accounts, parties and vouchers.
+- Kept synthetic fixtures as an explicit fallback while the new `farzamorg` database is empty.
+- Verified production build with `npm run build`.
