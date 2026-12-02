@@ -86,9 +86,9 @@ export const AppShell: React.FC<AppShellProps> = ({
         <main
           id="main-content"
           tabIndex={-1}
-          className="w-full pt-20 px-4 sm:px-6 lg:px-8 pb-12 flex-1 outline-none"
+          className="w-full min-w-0 pt-20 px-3 sm:px-6 lg:px-8 pb-12 flex-1 outline-none overflow-x-hidden"
         >
-          <div className="max-w-[var(--content-max-width)] mx-auto">{children}</div>
+          <div className="max-w-[var(--content-max-width)] min-w-0 mx-auto">{children}</div>
         </main>
       </div>
 
