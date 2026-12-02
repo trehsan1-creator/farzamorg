@@ -1,5 +1,13 @@
 # Project checkpoint
 
+## Checkpoint — 2026-12-02 — Quality loop and release gates
+
+- Version: `1.0.4`; backup tag: `backup-v1.0.3-before-quality-loop`.
+- Added `docs/QUALITY_LOOP.md` so every module is improved through explicit user journeys, synthetic edge cases, database reconciliation, Agent parity, UX review and rollback gates.
+- No self-modifying or hidden autonomy is enabled; improvements are evidence-driven and auditable.
+- Verification: frontend build remains the release gate.
+
+
 ## Checkpoint — 2026-12-02 — Contract and module audit gate
 
 - Version: `1.0.3`; backup tag: `backup-v1.0.2-before-contract-audit`.
