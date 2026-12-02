@@ -1,5 +1,14 @@
 # Project checkpoint
 
+## Checkpoint — 2026-12-02 — Agent Center synthetic proposal workflow
+
+- Version: `1.0.5`; backup tag: `backup-v1.0.4-before-agent-center`.
+- Added `AgentCenterPage` as the first vertical slice: proposal inbox, status filtering, extracted fields, accounting/inventory effect preview, and human approve/reject/request-information actions.
+- Boundary: all records and actions are synthetic; no financial posting or database write is claimed.
+- Verification: `npm run build` and `npm run typecheck` passed.
+- Next action: connect this UI contract to the shared server proposal service and MCP round-trip tests.
+
+
 ## Checkpoint — 2026-12-02 — Quality loop and release gates
 
 - Version: `1.0.4`; backup tag: `backup-v1.0.3-before-quality-loop`.
