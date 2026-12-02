@@ -57,6 +57,13 @@ This document records every architectural, data, accessibility, Persian/bidi, pe
 - **Fiscal Year**: Defaults to **1404** (`1404/01/01` – `1404/12/29`, non-leap year) with current reporting date `1404/09/18` matching the original file.
 - **Self-Hosted Fonts**: Because `Peyda` is a licensed commercial typeface, WOFF2 binaries are not bundled in the repository; `public/fonts/README.md` documents the exact drop-in paths, and the CSS stack gracefully falls back to `Vazirmatn` / `IRANSansX` / `Tahoma` / system sans-serif.
 - **Routing**: Hash-based routing (`#/dashboard`, `#/invoices`, `#/style-guide`, etc.) was chosen so the built app works cleanly on static hosts (GitHub Pages, Vercel, or subpath deployments) with zero server rewrite rules, while remaining trivial to swap to React Router v7 if desired.
+## 1.0.5 — Agent Center synthetic proposal workflow
+
+- Added the first Agent Center vertical slice with a Persian proposal inbox, status filters, extracted fields, effect preview and human review actions.
+- Marked all data and approval actions as synthetic until the shared backend/MCP service is connected.
+- Verification: `npm run build` and `npm run typecheck` passed.
+- Backup tag: `backup-v1.0.4-before-agent-center`.
+
 ## 1.0.4 — Quality loop and release gates
 
 - Added `docs/QUALITY_LOOP.md` with the repeatable define/build/exercise/inspect/reconcile/review/release/learn cycle.
