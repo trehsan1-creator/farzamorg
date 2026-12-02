@@ -1,5 +1,13 @@
 # Project checkpoint
 
+## Checkpoint — 2026-12-02 — Contract and module audit gate
+
+- Version: `1.0.3`; backup tag: `backup-v1.0.2-before-contract-audit`.
+- Added `docs/CONTRACT_GAP_MATRIX.md` mapping every visible module to its actual state, acceptance gate and Agent/MCP parity requirements.
+- Finding: dashboard is the only broad operational surface; invoices are partial; other routes are placeholders. MCP manifest is metadata only and must not be called a complete MCP connection.
+- Next action: implement the first vertical slice (Agent Center + party/sales read contracts) only after its synthetic user path and server policy are defined.
+
+
 ## Checkpoint — 2026-12-02 — Mobile dashboard layout hardening
 
 - Version: `1.0.2`; backup snapshot: `backup-v1.0.1-before-mobile-polish` plus `backups/backup-v1.0.1-before-mobile-polish.patch` for the pre-change worktree.
