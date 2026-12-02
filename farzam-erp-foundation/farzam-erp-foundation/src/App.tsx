@@ -3,6 +3,7 @@ import { AppShell } from '@/components/AppShell';
 import { AppProvider, useApp } from '@/context/AppContext';
 import { erpApi } from '@/data/api';
 import { DashboardPage } from '@/pages/DashboardPage';
+import { AgentCenterPage } from '@/pages/AgentCenterPage';
 import { InvoicesPage } from '@/pages/InvoicesPage';
 import { ModulePlaceholderPage } from '@/pages/ModulePlaceholderPage';
 import { StyleGuidePage } from '@/pages/StyleGuidePage';
@@ -101,6 +102,7 @@ const ErpWorkspace: React.FC = () => {
           onApproveDocs={handleApproveDocs}
         />
       )}
+      {route === 'ai-agent' && <AgentCenterPage />}
       {route === 'invoices' && (
         <InvoicesPage
           invoices={dataset?.invoices ?? []}
