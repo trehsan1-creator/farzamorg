@@ -1,5 +1,6 @@
 import rawDataset from './dataset.json';
 import type { AuditDocument, ErpDataset, Invoice, InvoiceStatus } from '@/types/erp';
+import { getSupabaseFoundationStatus } from '@/lib/supabase';
 
 /**
  * Typed Mock-API Layer with Fetch-compatible contract.
@@ -55,8 +56,11 @@ async function request<T>(
 }
 
 export const erpApi = {
-  getDataset: (options?: ApiRequestOptions) =>
-    request<ErpDataset>('/dashboard/snapshot', () => memoryStore, options),
+  getDataset: async (options?: ApiRequestOptions): Promise<ErpDataset> => {
+    const dataset = await request<ErpDataset>('/dashboard/snapshot', () => memoryStore, options);
+    const backend = await getSupabaseFoundationStatus();
+    return { ...dataset, backend: { provider: 'supabase', ...backend } };
+  },
 
   getInvoices: (options?: ApiRequestOptions) =>
     request<Invoice[]>('/invoices', () => memoryStore.invoices, options),
