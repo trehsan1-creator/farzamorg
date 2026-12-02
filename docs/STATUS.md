@@ -1,5 +1,12 @@
 # Project checkpoint
 
+## Checkpoint — 2026-12-02 — Mobile dashboard layout hardening
+
+- Version: `1.0.2`; backup snapshot: `backup-v1.0.1-before-mobile-polish` plus `backups/backup-v1.0.1-before-mobile-polish.patch` for the pre-change worktree.
+- Fixed narrow RTL layout overflow in the header and dashboard shell. Secondary mobile actions no longer force horizontal clipping; KPI amounts are wrap-safe.
+- Verification: `npm run build` and `npm run typecheck` passed.
+- Remaining: publish to `main` and verify the production mobile URL.
+
 ## Checkpoint — 2026-12-02 — Supabase browser foundation
 
 - Version: `1.0.1`; backup tag: `backup-v1.0.0-before-supabase-integration`.
