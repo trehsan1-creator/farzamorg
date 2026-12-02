@@ -91,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({
           onClick={toggleCurrency}
           aria-label="تغییر واحد نمایش ریال یا تومان"
           title="تغییر واحد نمایش ریال / تومان"
-          className="h-9 px-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-muted)] text-xs font-bold text-[var(--text-strong)] cursor-pointer transition-colors"
+          className="header-currency h-9 px-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-muted)] text-xs font-bold text-[var(--text-strong)] cursor-pointer transition-colors"
         >
           {currency === 'IRR' ? 'ریال' : 'تومان'}
         </button>
@@ -134,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
         </button>
 
         {/* Quick Create CTA */}
-        <Button variant="primary" size="sm" icon="plus" onClick={onQuickCreate}>
+        <Button className="header-quick-create" variant="primary" size="sm" icon="plus" onClick={onQuickCreate}>
           <span className="hidden sm:inline">ثبت جدید</span>
         </Button>
 
