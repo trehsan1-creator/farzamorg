@@ -157,6 +157,22 @@ export interface ErpDataset {
   payableCheques: PayableCheque[];
   auditDocuments: AuditDocument[];
   notifications: NotificationItem[];
+  /** Read-only connection diagnostics; never contains credentials. */
+  backend?: {
+    provider: 'supabase';
+    configured: boolean;
+    reachable: boolean;
+    url: string | null;
+    checkedAt: string;
+    counts: {
+      companies: number | null;
+      fiscalYears: number | null;
+      accounts: number | null;
+      parties: number | null;
+      vouchers: number | null;
+    };
+    error?: string;
+  };
 }
 
 export interface AgingBucket {
