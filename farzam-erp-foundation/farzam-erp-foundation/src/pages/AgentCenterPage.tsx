@@ -3,25 +3,17 @@ import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { useApp } from '@/context/AppContext';
+import {
+  proposalIdempotencyKey,
+  type AgentProposal,
+  type AgentProposalStatus,
+  validateAgentProposal,
+} from '@/data/agentContract';
 import { formatCurrencyValue } from '@/utils/currency';
 import { toPersianDigits } from '@/utils/persian';
 
-type ProposalStatus = 'pending_approval' | 'needs_information' | 'rejected' | 'approved';
-type ProposalKind = 'sales.invoice' | 'expense.create' | 'purchase.create';
-
-interface SyntheticProposal {
-  id: string;
-  kind: ProposalKind;
-  title: string;
-  source: string;
-  counterparty: string;
-  amountIrr: number;
-  createdAt: string;
-  confidence: number;
-  status: ProposalStatus;
-  fields: Array<{ label: string; value: string; tone?: 'normal' | 'warning' }>;
-  effects: Array<{ label: string; value: string }>;
-}
+type ProposalStatus = AgentProposalStatus;
+type SyntheticProposal = AgentProposal;
 
 const INITIAL_PROPOSALS: SyntheticProposal[] = [
   {
@@ -46,6 +38,8 @@ const INITIAL_PROPOSALS: SyntheticProposal[] = [
       { label: 'فروش', value: '+۱۶٬۸۱۸٬۱۸۱٬۸۱۸ ریال' },
       { label: 'موجودی', value: '−۲۵ دستگاه' },
     ],
+    version: 1,
+    idempotencyKey: proposalIdempotencyKey('telegram:voice:0012', 'sales.invoice'),
   },
   {
     id: 'prop-1002',
@@ -67,6 +61,8 @@ const INITIAL_PROPOSALS: SyntheticProposal[] = [
       { label: 'هزینه عملیاتی', value: '+۴۵٬۰۰۰٬۰۰۰ ریال' },
       { label: 'منبع پرداخت', value: 'نیازمند انتخاب' },
     ],
+    version: 1,
+    idempotencyKey: proposalIdempotencyKey('telegram:image:receipt-001', 'expense.create'),
   },
 ];
 
@@ -88,6 +84,8 @@ export const AgentCenterPage: React.FC = () => {
     [filter, proposals]
   );
   const selected = proposals.find((proposal) => proposal.id === selectedId) ?? visible[0] ?? null;
+
+  const selectedErrors = selected ? validateAgentProposal(selected) : [];
 
   const updateStatus = (status: ProposalStatus) => {
     if (!selected) return;
@@ -164,6 +162,7 @@ export const AgentCenterPage: React.FC = () => {
             <div><h3 className="text-xs font-bold text-[var(--text-strong)] mb-2">پیش‌نمایش اثر پیشنهادی</h3><div className="rounded-lg border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">{selected.effects.map((effect) => <div key={effect.label} className="flex items-center justify-between gap-3 p-2.5 text-xs"><span className="text-[var(--text-muted)]">{effect.label}</span><bdi dir="ltr" className="font-mono font-bold text-[var(--text-strong)] num-tabular">{effect.value}</bdi></div>)}</div></div>
           </div>
           <div className="rounded-lg bg-[var(--state-warning-bg)] border border-[var(--state-warning-border)] p-3 text-xs text-[var(--state-warning)] leading-6">توجه: این پیشنهاد synthetic است و هنوز به سرویس ثبت واقعی متصل نیست. قبل از فعال‌سازی باید کدینگ، نرخ VAT، دورهٔ مالی و منبع پرداخت از سرور اعتبارسنجی شوند.</div>
+          {selectedErrors.length > 0 && <div className="mt-2 rounded-lg bg-[var(--state-danger-bg)] border border-[var(--state-danger-border)] p-3 text-xs text-[var(--state-danger)] leading-6">اعتبارسنجی پیش‌نمایش: {selectedErrors.join(' ')}</div>}
           <div className="flex flex-wrap justify-end gap-2 mt-5"><Button size="sm" variant="secondary" onClick={() => updateStatus('needs_information')}>درخواست اطلاعات</Button><Button size="sm" variant="danger" onClick={() => updateStatus('rejected')}>رد پیشنهاد</Button><Button size="sm" variant="primary" onClick={() => updateStatus('approved')} disabled={selected.status !== 'pending_approval'}>تأیید پیشنهاد (نمونه)</Button></div>
         </div> : <div className="rounded-xl border border-dashed border-[var(--border-default)] bg-[var(--surface-base)] p-8 text-center text-sm text-[var(--text-muted)]">پیشنهادی برای نمایش انتخاب نشده است.</div>}
       </section>
