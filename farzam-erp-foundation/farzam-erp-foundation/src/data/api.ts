@@ -106,6 +106,27 @@ export const erpApi = {
     );
   },
 
+  updateInvoiceLifecycle: async (
+    id: string,
+    patch: Partial<Pick<Invoice, 'documentType' | 'deliveryStatus' | 'externalSubmissionStatus' | 'moadianSynced' | 'moadianTaxId'>>,
+    options?: ApiRequestOptions
+  ): Promise<Invoice> => {
+    return request<Invoice>(
+      '/invoices/lifecycle',
+      () => {
+        const current = memoryStore.invoices.find((invoice) => invoice.id === id);
+        if (!current) throw new Error('صورت‌حساب پیدا نشد.');
+        const updated = { ...current, ...patch };
+        memoryStore = {
+          ...memoryStore,
+          invoices: memoryStore.invoices.map((invoice) => (invoice.id === id ? updated : invoice)),
+        };
+        return updated;
+      },
+      { delayMs: 120, ...options }
+    );
+  },
+
   approveAuditDocuments: async (
     ids: string[],
     options?: ApiRequestOptions
