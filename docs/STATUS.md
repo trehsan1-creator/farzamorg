@@ -1,5 +1,20 @@
 # Project checkpoint
 
+## Checkpoint — 2026-12-03 — Sales lifecycle slice
+
+- Version: `1.0.10`; backup tag: `backup-v1.0.9-before-v1.0.10`.
+- Added synthetic lifecycle transitions in the Invoice detail drawer: pro forma → internal official invoice, delivered → accepted, and existing payment settlement remains separate.
+- Added a typed local API adapter and refreshed dataset state after each transition. No database write, intermediary submission or payment claim is made.
+- Verification: `npm run build` and `npm run typecheck` passed.
+- UI gate: source-level RTL/CTA review completed; live browser review remains pending because the Cloud Browser origin gate blocked the local Vite URL.
+- Next action: run the same user journey in the live deployment, then continue the next Sales acceptance slice only if the UI is usable.
+
+## Checkpoint — 2026-12-03 — Release 1.0.9
+
+- Version: `1.0.9`; backup tag: `backup-v1.0.8-before-v1.0.9`.
+- Release action: version metadata bumped on `main`; no database or financial-data changes.
+- Verification: pending build and deployment check.
+
 ## Checkpoint — 2026-12-03 — Bounded Agent contract routes
 
 - Version: `1.0.7`; backup tag: `backup-v1.0.6-before-contract-routes`.
