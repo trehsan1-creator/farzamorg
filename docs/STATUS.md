@@ -1,5 +1,13 @@
 # Project checkpoint
 
+## Checkpoint — 2026-12-03 — Bounded Agent contract routes
+
+- Version: `1.0.7`; backup tag: `backup-v1.0.6-before-contract-routes`.
+- Added bounded HTTP contract routes under `api/v1`: manifest, explicit non-connected health, and synthetic proposal preview with scoped-header/idempotency checks.
+- Boundary: these routes do not persist data and are not yet a production MCP transport; Supabase auth and server-side domain service remain next.
+- Verification: isolated API TypeScript validation and `npm run build` passed.
+
+
 ## Checkpoint — 2026-12-02 — Shared Agent proposal contract
 
 - Version: `1.0.6`; backup tag: `backup-v1.0.5-before-agent-contract`.
