@@ -76,6 +76,20 @@ const ErpWorkspace: React.FC = () => {
     [pushToast]
   );
 
+  const handleUpdateInvoiceLifecycle = useCallback(
+    async (id: string, patch: Parameters<typeof erpApi.updateInvoiceLifecycle>[1]) => {
+      await erpApi.updateInvoiceLifecycle(id, patch);
+      const snap = await erpApi.getDataset({ delayMs: 0 });
+      setDataset(snap);
+      pushToast({
+        variant: 'success',
+        title: 'چرخهٔ سند به‌روزرسانی شد',
+        description: 'تغییر فقط در دادهٔ نمایشی محلی اعمال شد و هیچ ارسال خارجی انجام نشد.',
+      });
+    },
+    [pushToast]
+  );
+
   const handleMarkAllRead = useCallback(async () => {
     await erpApi.markAllNotificationsRead();
     const snap = await erpApi.getDataset({ delayMs: 0 });
@@ -112,6 +126,7 @@ const ErpWorkspace: React.FC = () => {
           onOpenCreateModal={() => setCreateInvoiceOpen(true)}
           onCreateInvoice={handleCreateInvoice}
           onBulkUpdateStatus={handleBulkInvoiceStatus}
+          onUpdateInvoiceLifecycle={handleUpdateInvoiceLifecycle}
         />
       )}
       {route === 'style-guide' && <StyleGuidePage />}
