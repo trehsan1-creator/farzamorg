@@ -1,4 +1,5 @@
 import { getServerSupabase } from '../../../_shared/supabase-server';
+import { hasValidAgentContractKey } from '../../../_shared/agent-contract-key';
 
 type ApiRequest = { method?: string; body?: unknown; headers?: Record<string, string | undefined> };
 type ApiResponse = { status: (code: number) => ApiResponse; json: (body: unknown) => void };
@@ -12,7 +13,7 @@ function isUuid(value: unknown): value is string {
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'METHOD_NOT_ALLOWED' });
-  if (!req.headers?.['x-agent-contract-key']) return res.status(401).json({ error: 'AUTH_REQUIRED' });
+  if (!hasValidAgentContractKey(req.headers)) return res.status(401).json({ error: 'AUTH_REQUIRED' });
   if (!isRecord(req.body)) return res.status(400).json({ error: 'VALIDATION', message: 'A structured approval body is required.' });
 
   const proposalId = req.body.proposal_id;
