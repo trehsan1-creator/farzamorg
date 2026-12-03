@@ -1,3 +1,12 @@
+## 1.0.10 — 2026-12-03
+
+### Security
+- Enforced server-only `FARZAM_AGENT_CONTRACT_KEY` validation with constant-time comparison on proposal, queue, and approval handlers.
+- Documented the required Vercel/server environment variable without committing any secret.
+
+### Verification
+- Code-level validation is committed; production redeploy and Supabase round-trip remain pending until the server secret and seeded data are configured.
+
 ## 1.0.9 — 2026-12-03
 
 ### Added
