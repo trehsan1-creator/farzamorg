@@ -22,6 +22,10 @@ export interface InvoicesPageProps {
   onOpenCreateModal: () => void;
   onCreateInvoice: (payload: Omit<Invoice, 'id'>) => Promise<void>;
   onBulkUpdateStatus: (ids: string[], status: InvoiceStatus) => Promise<void>;
+  onUpdateInvoiceLifecycle: (
+    id: string,
+    patch: Partial<Pick<Invoice, 'documentType' | 'deliveryStatus' | 'externalSubmissionStatus' | 'moadianSynced' | 'moadianTaxId'>>
+  ) => Promise<void>;
 }
 
 const INV_STATUS_META: Record<InvoiceStatus, { label: string; tone: BadgeTone }> = {
@@ -42,6 +46,7 @@ export const InvoicesPage: React.FC<InvoicesPageProps> = ({
   onOpenCreateModal,
   onCreateInvoice,
   onBulkUpdateStatus,
+  onUpdateInvoiceLifecycle,
 }) => {
   const { currency, dir, branchId, pushToast } = useApp();
   const [activeTab, setActiveTab] = useState<string>('all');
@@ -395,18 +400,51 @@ export const InvoicesPage: React.FC<InvoicesPageProps> = ({
         title={selectedInvoice ? `صورت‌حساب ${selectedInvoice.invoiceNumber}` : ''}
         subtitle={selectedInvoice?.counterparty}
         footer={
-          selectedInvoice && selectedInvoice.status !== 'paid' ? (
-            <Button
-              variant="primary"
-              size="sm"
-              icon="check"
-              onClick={async () => {
-                await onBulkUpdateStatus([selectedInvoice.id], 'paid');
-                setSelectedInvoice(null);
-              }}
-            >
-              ثبت تسویه کامل فاکتور
-            </Button>
+          selectedInvoice ? (
+            <div className="flex flex-wrap gap-2">
+              {getDocumentType(selectedInvoice) === 'proforma' && selectedInvoice.kind === 'sales' && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon="receipt"
+                  onClick={async () => {
+                    await onUpdateInvoiceLifecycle(selectedInvoice.id, {
+                      documentType: 'official',
+                      deliveryStatus: 'delivered',
+                    });
+                    setSelectedInvoice(null);
+                  }}
+                >
+                  تبدیل به فاکتور رسمی داخلی
+                </Button>
+              )}
+              {selectedInvoice.deliveryStatus === 'delivered' && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon="check"
+                  onClick={async () => {
+                    await onUpdateInvoiceLifecycle(selectedInvoice.id, { deliveryStatus: 'accepted' });
+                    setSelectedInvoice(null);
+                  }}
+                >
+                  ثبت تأیید تحویل
+                </Button>
+              )}
+              {selectedInvoice.status !== 'paid' && (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  icon="check"
+                  onClick={async () => {
+                    await onBulkUpdateStatus([selectedInvoice.id], 'paid');
+                    setSelectedInvoice(null);
+                  }}
+                >
+                  ثبت تسویه کامل فاکتور
+                </Button>
+              )}
+            </div>
           ) : undefined
         }
       >
