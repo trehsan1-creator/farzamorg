@@ -1,4 +1,5 @@
 import { getServerSupabase } from '../../_shared/supabase-server';
+import { hasValidAgentContractKey } from '../../_shared/agent-contract-key';
 
 type ApiRequest = {
   method?: string;
@@ -17,7 +18,7 @@ function asString(value: string | string[] | undefined): string {
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'METHOD_NOT_ALLOWED' });
-  if (!req.headers?.['x-agent-contract-key']) {
+  if (!hasValidAgentContractKey(req.headers)) {
     return res.status(401).json({ error: 'AUTH_REQUIRED', message: 'A scoped agent contract key is required.' });
   }
 
