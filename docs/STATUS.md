@@ -1,13 +1,12 @@
 # Project checkpoint
 
-## Checkpoint — 2026-12-03 — Sales lifecycle slice
+## Checkpoint — 2026-12-06 — Authentication proof gate
 
-- Version: `1.0.10`; backup tag: `backup-v1.0.9-before-v1.0.10`.
-- Added synthetic lifecycle transitions in the Invoice detail drawer: pro forma → internal official invoice, delivered → accepted, and existing payment settlement remains separate.
-- Added a typed local API adapter and refreshed dataset state after each transition. No database write, intermediary submission or payment claim is made.
+- Version: `1.0.11`; backup tag: `backup-v1.0.9-before-v1.0.11`.
+- Production browser evidence showed five Supabase count probes returning `401` because the client had no login state and RLS requires an active `user_profiles` row.
+- Added a Persian RTL login gate using `signInWithPassword` and session listeners. Unconfigured local environments remain synthetic-only.
 - Verification: `npm run build` and `npm run typecheck` passed.
-- UI gate: source-level RTL/CTA review completed; live browser review remains pending because the Cloud Browser origin gate blocked the local Vite URL.
-- Next action: run the same user journey in the live deployment, then continue the next Sales acceptance slice only if the UI is usable.
+- Remaining: create one synthetic company, bootstrap an active admin profile, then verify count probes and proposal → queue → approval end-to-end.
 
 ## Checkpoint — 2026-12-03 — Release 1.0.9
 
