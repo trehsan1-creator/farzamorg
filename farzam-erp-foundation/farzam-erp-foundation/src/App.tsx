@@ -7,6 +7,8 @@ import { AgentCenterPage } from '@/pages/AgentCenterPage';
 import { InvoicesPage } from '@/pages/InvoicesPage';
 import { ModulePlaceholderPage } from '@/pages/ModulePlaceholderPage';
 import { StyleGuidePage } from '@/pages/StyleGuidePage';
+import { LoginPage } from '@/pages/LoginPage';
+import { isSupabaseConfigured, supabase } from '@/lib/supabase';
 import type { ErpDataset, Invoice, InvoiceStatus } from '@/types/erp';
 import { toPersianDigits } from '@/utils/persian';
 
@@ -76,20 +78,6 @@ const ErpWorkspace: React.FC = () => {
     [pushToast]
   );
 
-  const handleUpdateInvoiceLifecycle = useCallback(
-    async (id: string, patch: Parameters<typeof erpApi.updateInvoiceLifecycle>[1]) => {
-      await erpApi.updateInvoiceLifecycle(id, patch);
-      const snap = await erpApi.getDataset({ delayMs: 0 });
-      setDataset(snap);
-      pushToast({
-        variant: 'success',
-        title: 'چرخهٔ سند به‌روزرسانی شد',
-        description: 'تغییر فقط در دادهٔ نمایشی محلی اعمال شد و هیچ ارسال خارجی انجام نشد.',
-      });
-    },
-    [pushToast]
-  );
-
   const handleMarkAllRead = useCallback(async () => {
     await erpApi.markAllNotificationsRead();
     const snap = await erpApi.getDataset({ delayMs: 0 });
@@ -126,7 +114,6 @@ const ErpWorkspace: React.FC = () => {
           onOpenCreateModal={() => setCreateInvoiceOpen(true)}
           onCreateInvoice={handleCreateInvoice}
           onBulkUpdateStatus={handleBulkInvoiceStatus}
-          onUpdateInvoiceLifecycle={handleUpdateInvoiceLifecycle}
         />
       )}
       {route === 'style-guide' && <StyleGuidePage />}
@@ -137,10 +124,30 @@ const ErpWorkspace: React.FC = () => {
   );
 };
 
-export const App: React.FC = () => (
-  <AppProvider>
-    <ErpWorkspace />
-  </AppProvider>
-);
+export const App: React.FC = () => {
+  const [sessionReady, setSessionReady] = useState(!isSupabaseConfigured);
+  const [authenticated, setAuthenticated] = useState(!isSupabaseConfigured);
+
+  useEffect(() => {
+    if (!supabase) return;
+    void supabase.auth.getSession().then(({ data }) => {
+      setAuthenticated(Boolean(data.session));
+      setSessionReady(true);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setAuthenticated(Boolean(session));
+      setSessionReady(true);
+    });
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  if (!sessionReady) return <div className="min-h-dvh bg-[var(--surface-canvas)]" />;
+  if (!authenticated) return <LoginPage />;
+  return (
+    <AppProvider>
+      <ErpWorkspace />
+    </AppProvider>
+  );
+};
 
 export default App;
