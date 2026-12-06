@@ -1,17 +1,15 @@
 # Changelog — Audit & Transformation from `new_5_fixed.html`
 
-## 1.0.10 — 2026-12-03
+## 1.0.11 — 2026-12-06
 
-### Sales lifecycle
-- Added a synthetic, read-only-safe lifecycle adapter for invoice stage changes.
-- Sales pro formas can be converted to internal official invoices, and delivered documents can be marked as accepted.
-- Payment status remains separate from delivery and intermediary submission; no external submission is implied.
-- Added explicit local-only toast copy for lifecycle transitions.
+### Authentication proof gate
+- Added a Supabase session gate for production: unauthenticated visitors see the Persian RTL login screen instead of the ERP shell.
+- Added password sign-in through the existing browser-safe Supabase client, with explicit invalid-credentials and unconfigured-environment states.
+- Local environments without Supabase variables retain the synthetic fixture mode; no real financial data is fabricated.
 
 ### Verification
 - `npm run build` passed.
 - `npm run typecheck` passed.
-- Browser UI review remains pending because the Cloud Browser origin gate did not allow the local Vite URL.
 
 This document records every architectural, data, accessibility, Persian/bidi, performance, and security flaw identified in the original single-file dashboard (`new_5_fixed.html`), how each was resolved in the new foundation, and key architectural assumptions.
 
