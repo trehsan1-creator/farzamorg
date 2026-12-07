@@ -408,10 +408,7 @@ export const InvoicesPage: React.FC<InvoicesPageProps> = ({
                   size="sm"
                   icon="receipt"
                   onClick={async () => {
-                    await onUpdateInvoiceLifecycle(selectedInvoice.id, {
-                      documentType: 'official',
-                      deliveryStatus: 'delivered',
-                    });
+                    await onUpdateInvoiceLifecycle(selectedInvoice.id, { documentType: 'official', deliveryStatus: 'delivered' });
                     setSelectedInvoice(null);
                   }}
                 >
