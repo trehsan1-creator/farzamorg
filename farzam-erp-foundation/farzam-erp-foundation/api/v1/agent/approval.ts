@@ -1,5 +1,5 @@
-import { getServerSupabase } from '../../../_shared/supabase-server';
-import { hasValidAgentContractKey } from '../../../_shared/agent-contract-key';
+import { getServerSupabase } from '../../_shared/supabase-server';
+import { hasValidAgentContractKey } from '../../_shared/agent-contract-key';
 
 type ApiRequest = { method?: string; body?: unknown; headers?: Record<string, string | undefined> };
 type ApiResponse = { status: (code: number) => ApiResponse; json: (body: unknown) => void };
