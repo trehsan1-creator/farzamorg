@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 
 type BootstrapBody = {
@@ -15,12 +14,15 @@ const json = (res: any, status: number, body: Record<string, unknown>) => {
   res.end(JSON.stringify(body));
 };
 
-const hashToken = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
+const hashToken = async (value: string): Promise<string> => {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+};
 
 const readBody = async (req: any): Promise<BootstrapBody> => {
   if (req.body && typeof req.body === 'object') return req.body as BootstrapBody;
   let raw = '';
-  for await (const chunk of req) raw += Buffer.from(chunk).toString('utf8');
+  for await (const chunk of req) raw += typeof chunk === 'string' ? chunk : new TextDecoder().decode(chunk);
   return JSON.parse(raw || '{}') as BootstrapBody;
 };
 
@@ -30,8 +32,9 @@ export default async function handler(req: any, res: any) {
     return json(res, 405, { error: 'METHOD_NOT_ALLOWED' });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+  const supabaseUrl = env.SUPABASE_URL;
+  const serviceRoleKey = env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !serviceRoleKey) return json(res, 500, { error: 'SERVER_NOT_CONFIGURED' });
 
   let body: BootstrapBody;
@@ -64,7 +67,7 @@ export default async function handler(req: any, res: any) {
   if (adminCheckError) return json(res, 500, { error: 'ADMIN_CHECK_FAILED' });
   if ((existingAdmins ?? 0) > 0) return json(res, 409, { error: 'SETUP_CLOSED' });
 
-  const tokenHash = hashToken(setupKey);
+  const tokenHash = await hashToken(setupKey);
   const { data: consumed, error: consumeError } = await admin.rpc('consume_bootstrap_token', { p_token_hash: tokenHash });
   if (consumeError || !consumed) return json(res, 401, { error: 'INVALID_SETUP_KEY' });
 
