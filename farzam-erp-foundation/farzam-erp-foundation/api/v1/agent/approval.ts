@@ -20,7 +20,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const decidedBy = req.body.decided_by;
   const version = req.body.proposal_version;
   const decision = req.body.decision;
-  if (!isUuid(proposalId) || !isUuid(decidedBy) || !Number.isInteger(version) || version < 1 ||
+  if (!isUuid(proposalId) || !isUuid(decidedBy) || typeof version !== 'number' || !Number.isInteger(version) || version < 1 ||
       !['APPROVED', 'REJECTED', 'CLARIFICATION_REQUESTED'].includes(String(decision))) {
     return res.status(400).json({ error: 'VALIDATION', message: 'proposal_id, decided_by, proposal_version and a valid decision are required.' });
   }
