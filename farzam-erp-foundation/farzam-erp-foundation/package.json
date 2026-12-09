@@ -1,6 +1,6 @@
 {
   "name": "farzam-erp-foundation",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "private": true,
   "type": "module",
   "description": "Flagship Persian (RTL-first) enterprise ERP front-end foundation for Farzam ERP built with Vite, React 19, TypeScript, and Tailwind CSS v4.",
